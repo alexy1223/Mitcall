@@ -31,6 +31,8 @@ public sealed class Plugin : IDalamudPlugin
     private readonly Queue<MitCall> history = [];
     private FruPlan? fruPlan;
     private FruPlan? teaPlan;
+    private FruPlan? uwuPlan;
+    private FruPlan? ucobPlan;
     private MainWindow? mainWindow;
     private ConfigWindow? configWindow;
     private bool isSelectedUltimate;
@@ -41,7 +43,13 @@ public sealed class Plugin : IDalamudPlugin
     public Configuration Configuration { get; }
     public WindowSystem WindowSystem { get; } = new("MitCall");
     public string? PlanLoadError { get; private set; }
-    public string SelectedUltimateName => Configuration.SelectedUltimate == "TEA" ? "The Epic of Alexander (Ultimate)" : "Futures Rewritten (Ultimate)";
+    public string SelectedUltimateName => Configuration.SelectedUltimate switch
+    {
+        "TEA" => "The Epic of Alexander (Ultimate)",
+        "UWU" => "The Weapon's Refrain (Ultimate)",
+        "UCOB" => "The Unending Coil of Bahamut (Ultimate)",
+        _ => "Futures Rewritten (Ultimate)",
+    };
     public MitCall? CurrentCall { get; private set; }
     public MitCall? PreviewCall => previewCall != null && DateTime.Now < previewExpiresAt ? previewCall : null;
     public IReadOnlyCollection<MitCall> History => history;
@@ -63,11 +71,16 @@ public sealed class Plugin : IDalamudPlugin
             Configuration.SelectedUltimate = "FRU";
             Configuration.Save();
         }
-        if (Configuration.SelectedUltimate is not ("FRU" or "TEA")) Configuration.SelectedUltimate = "FRU";
+        if (Configuration.Version < 5)
+        {
+            Configuration.Version = 5;
+            Configuration.Save();
+        }
+        if (Configuration.SelectedUltimate is not ("FRU" or "TEA" or "UWU" or "UCOB")) Configuration.SelectedUltimate = "FRU";
         var dataDirectory = PluginInterface.AssemblyLocation.Directory?.FullName ?? string.Empty;
         try
         {
-            fruPlan = FruPlan.Load(Path.Combine(dataDirectory, "fru-fmbg-source.json"));
+            fruPlan = FruPlan.Load(Path.Combine(dataDirectory, "fru-fmbg-source.json"), "FRU");
         }
         catch (Exception ex)
         {
@@ -76,16 +89,38 @@ public sealed class Plugin : IDalamudPlugin
         }
         try
         {
-            teaPlan = FruPlan.Load(Path.Combine(dataDirectory, "tea-mit-heal-source.json"), tea: true);
+            teaPlan = FruPlan.Load(Path.Combine(dataDirectory, "tea-mit-heal-source.json"), "TEA");
         }
         catch (Exception ex)
         {
             Log.Error(ex, "Could not load the TEA mitigation plan.");
             if (Configuration.SelectedUltimate == "TEA") PlanLoadError = ex.Message;
         }
+        try
+        {
+            uwuPlan = FruPlan.Load(Path.Combine(dataDirectory, "uwu-mit-source.json"), "UWU");
+        }
+        catch (Exception ex)
+        {
+            Log.Error(ex, "Could not load the UWU mitigation plan.");
+            if (Configuration.SelectedUltimate == "UWU") PlanLoadError = ex.Message;
+        }
+        try
+        {
+            ucobPlan = FruPlan.Load(Path.Combine(dataDirectory, "ucob-mit-source.json"), "UCOB");
+        }
+        catch (Exception ex)
+        {
+            Log.Error(ex, "Could not load the UCoB mitigation plan.");
+            if (Configuration.SelectedUltimate == "UCOB") PlanLoadError = ex.Message;
+        }
         PlanLoadError = Configuration.SelectedUltimate == "TEA"
             ? (teaPlan == null ? PlanLoadError ?? "The TEA plan could not be loaded." : null)
-            : (fruPlan == null ? PlanLoadError ?? "The FRU plan could not be loaded." : null);
+            : Configuration.SelectedUltimate == "UWU"
+                ? (uwuPlan == null ? PlanLoadError ?? "The UWU plan could not be loaded." : null)
+                : Configuration.SelectedUltimate == "UCOB"
+                    ? (ucobPlan == null ? PlanLoadError ?? "The UCoB plan could not be loaded." : null)
+                    : (fruPlan == null ? PlanLoadError ?? "The FRU plan could not be loaded." : null);
 
         mainWindow = new MainWindow(this);
         configWindow = new ConfigWindow(this);
@@ -157,10 +192,16 @@ public sealed class Plugin : IDalamudPlugin
 
     public void SetSelectedUltimate(string selected)
     {
-        if (selected is not ("FRU" or "TEA") || Configuration.SelectedUltimate == selected) return;
+        if (selected is not ("FRU" or "TEA" or "UWU" or "UCOB") || Configuration.SelectedUltimate == selected) return;
         Configuration.SelectedUltimate = selected;
         ResetRun();
-        PlanLoadError = selected == "TEA" ? (teaPlan == null ? "The TEA plan could not be loaded." : null) : (fruPlan == null ? "The FRU plan could not be loaded." : null);
+        PlanLoadError = selected switch
+        {
+            "TEA" => teaPlan == null ? "The TEA plan could not be loaded." : null,
+            "UWU" => uwuPlan == null ? "The UWU plan could not be loaded." : null,
+            "UCOB" => ucobPlan == null ? "The UCoB plan could not be loaded." : null,
+            _ => fruPlan == null ? "The FRU plan could not be loaded." : null,
+        };
         Configuration.Save();
         RefreshDutyState();
     }
@@ -184,6 +225,8 @@ public sealed class Plugin : IDalamudPlugin
     {
         fruPlan?.Reset();
         teaPlan?.Reset();
+        uwuPlan?.Reset();
+        ucobPlan?.Reset();
         casting.Clear();
         history.Clear();
         CurrentCall = null;
@@ -222,12 +265,23 @@ public sealed class Plugin : IDalamudPlugin
         {
             var dutyId = DutyState.ContentFinderCondition.RowId;
             var dutySheet = DataManager.GetExcelSheet<ContentFinderCondition>(Dalamud.Game.ClientLanguage.English);
-            var selected = Configuration.SelectedUltimate == "TEA";
-            var selectedText = selected ? "Epic of Alexander" : "Futures Rewritten";
+            var selectedText = Configuration.SelectedUltimate switch
+            {
+                "TEA" => "Epic of Alexander",
+                "UWU" => "Refrain",
+                "UCOB" => "Unending Coil of Bahamut",
+                _ => "Futures Rewritten",
+            };
             var dutyMatches = dutyId != 0 && dutySheet.TryGetRow(dutyId, out var duty) &&
                               duty.Name.ToString().Contains(selectedText, StringComparison.OrdinalIgnoreCase);
             var territorySheet = DataManager.GetExcelSheet<TerritoryType>(Dalamud.Game.ClientLanguage.English);
-            var territoryNeedle = selected ? "Alexander" : "Future Rewritten";
+            var territoryNeedle = Configuration.SelectedUltimate switch
+            {
+                "TEA" => "Alexander",
+                "UWU" => "Ultima Weapon",
+                "UCOB" => "Coil of Bahamut",
+                _ => "Future Rewritten",
+            };
             var territoryMatches = territorySheet.TryGetRow(ClientState.TerritoryType, out var territory) &&
                                    territory.PlaceName.Value.Name.ToString().Contains(territoryNeedle, StringComparison.OrdinalIgnoreCase);
             var nowSelected = dutyMatches || territoryMatches;
@@ -292,7 +346,13 @@ public sealed class Plugin : IDalamudPlugin
         }
     }
 
-    private FruPlan? ActivePlan => Configuration.SelectedUltimate == "TEA" ? teaPlan : fruPlan;
+    private FruPlan? ActivePlan => Configuration.SelectedUltimate switch
+    {
+        "TEA" => teaPlan,
+        "UWU" => uwuPlan,
+        "UCOB" => ucobPlan,
+        _ => fruPlan,
+    };
     public bool IsSelectedUltimate => isSelectedUltimate;
 
     public static string ResolvePartySlot(string job, string configured)

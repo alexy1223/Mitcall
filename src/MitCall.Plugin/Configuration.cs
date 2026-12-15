@@ -5,7 +5,7 @@ namespace MitCall.Plugin;
 [Serializable]
 public sealed class Configuration : IPluginConfiguration
 {
-    public int Version { get; set; } = 4;
+    public int Version { get; set; } = 5;
     public string SelectedUltimate { get; set; } = "FRU";
     public bool IsVisible { get; set; } = true;
     public bool ShowOnlyInFru { get; set; } = true;

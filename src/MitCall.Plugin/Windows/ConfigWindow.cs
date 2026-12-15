@@ -8,7 +8,8 @@ internal sealed class ConfigWindow : Window, IDisposable
     private readonly Plugin plugin;
     private static readonly string[] Slots = ["Auto", "Tank 1", "Tank 2", "Scholar", "Sage", "White Mage", "Astro", "Melee 1", "Melee 2", "Phys Range", "Caster", "Extras"];
     private static readonly string[] TankJobs = ["WAR", "PLD", "DRK", "GNB"];
-    private static readonly string[] UltimateLabels = ["FRU — Futures Rewritten", "TEA — The Epic of Alexander"];
+    private static readonly string[] Ultimates = ["FRU", "TEA", "UWU", "UCOB"];
+    private static readonly string[] UltimateLabels = ["FRU — Futures Rewritten", "TEA — The Epic of Alexander", "UWU — The Weapon's Refrain", "UCOB — The Unending Coil of Bahamut"];
 
     public ConfigWindow(Plugin plugin) : base("MitCall — Settings##MitCallConfig")
     {
@@ -22,10 +23,10 @@ internal sealed class ConfigWindow : Window, IDisposable
     public override void Draw()
     {
         var config = plugin.Configuration;
-        var ultimateIndex = config.SelectedUltimate == "TEA" ? 1 : 0;
+        var ultimateIndex = Array.IndexOf(Ultimates, config.SelectedUltimate);
         if (ultimateIndex < 0) ultimateIndex = 0;
         if (ImGui.Combo("Ultimate mitigation sheet", ref ultimateIndex, UltimateLabels, UltimateLabels.Length))
-            plugin.SetSelectedUltimate(ultimateIndex == 1 ? "TEA" : "FRU");
+            plugin.SetSelectedUltimate(Ultimates[ultimateIndex]);
 
         var visible = config.IsVisible;
         if (ImGui.Checkbox("Show main overlay", ref visible))
@@ -84,8 +85,13 @@ internal sealed class ConfigWindow : Window, IDisposable
         ImGui.Separator();
         ImGui.TextWrapped("Tank 1 = MT, Tank 2 = OT. Auto selects a sheet column based on your job; for melee jobs it selects Melee 1.");
         ImGui.TextWrapped("Unlock the overlay and drag its title bar to any position. Lock it to hide the window frame and background; only text remains and mouse clicks pass through to the game.");
-        ImGui.TextDisabled(plugin.Configuration.SelectedUltimate == "TEA"
-            ? "Source: TEA Mit+Heal (LPDU/NAUR sheet). Calls appear when a matched boss cast starts."
-            : "Source: FRU Mit but Good. Calls appear when a matched boss cast starts.");
+        var source = plugin.Configuration.SelectedUltimate switch
+        {
+            "TEA" => "Source: TEA Mit+Heal (LPDU/NAUR sheet).",
+            "UWU" => "Source: UWU Mit community sheet (Ethel Malaguld).",
+            "UCOB" => "Source: UCoB Recommended Mitigation PUG sheet.",
+            _ => "Source: FRU Mit but Good.",
+        };
+        ImGui.TextDisabled(source + " Calls appear when a matched boss cast starts.");
     }
 }

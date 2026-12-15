@@ -10,6 +10,8 @@ internal sealed class FruPlan
 {
     private static readonly string[] FruPhaseTabs = ["Fatebreaker", "Shiva", "Gaia", "Light and Dark", "Pandora"];
     private static readonly string[] TeaPhaseTabs = ["Living Liquid", "Brute Justice / Cruise Chaser", "Alexander Prime", "Perfect Alexander"];
+    private static readonly string[] UwuPhaseTabs = ["Garuda", "Ifrit", "Titan", "Magitek Bits", "The Ultima Weapon"];
+    private static readonly string[] UcobPhaseTabs = ["Twintania", "Nael deus Darnus", "Bahamut Prime", "Adds", "Golden"];
     private static readonly Dictionary<string, string> CastAliases = new(StringComparer.OrdinalIgnoreCase)
     {
         ["Cyclonic Break"] = "Cyclonic Break",
@@ -93,25 +95,89 @@ internal sealed class FruPlan
         ["Irresistible Grace"] = "Perfect Alexander", ["Irresistable Grace"] = "Perfect Alexander",
     };
 
+    private static readonly Dictionary<string, string> UwuCastAliases = new(StringComparer.OrdinalIgnoreCase)
+    {
+        ["Mistral Song"] = "Mistral Song", ["Downburst"] = "Downburst", ["Spiny Plume"] = "Downburst & Spiny",
+        ["Mistral Shriek"] = "Mistral Shriek", ["Friction"] = "Friction", ["Aerial Blast"] = "Aerial Blast",
+        ["Sister Block"] = "Sister Block", ["Sister Tethers"] = "Sister Teathers", ["Sister Teathers"] = "Sister Teathers",
+        ["Hellfire"] = "Hellfire", ["Vulcan Burst"] = "Vulcan burst", ["Infernal Nails"] = "Infernal Nails",
+        ["Searing Wind"] = "Searing Wind", ["Nail Detonation"] = "Nail Detonation", ["Flaming Crush"] = "Flaming Crush",
+        ["Geocrush"] = "Geocrush", ["Earthen Fury"] = "Earthen Fury", ["Tumult"] = "Tumult",
+        ["Rock Buster"] = "Rock Slide & Mountain Buster", ["Mountain Buster"] = "Rock Slide & Mountain Buster",
+        ["Rock Slide"] = "Rock Slide & Mountain Buster", ["Freefire"] = "Freefire", ["Ultima"] = "Ultima",
+        ["Tank Purge"] = "Tank Purge", ["Viscous Aetheroplasm"] = "Viscous Aetheroplasm",
+        ["Wicked Wheel"] = "Wicked Wheel", ["Wicked Tornado"] = "Wicked Tornado", ["Mesohigh"] = "Mesohigh",
+        ["Aetheric Boom"] = "Aetheric Boom", ["Predation"] = "Predation", ["Annihilation"] = "Annihilation",
+        ["Suppression"] = "Suppression", ["Primal Roulette"] = "Primal Roulette",
+    };
+
+    private static readonly Dictionary<string, string> UwuPhaseForAlias = new(StringComparer.OrdinalIgnoreCase)
+    {
+        ["Mistral Song"] = "Garuda", ["Downburst"] = "Garuda", ["Spiny Plume"] = "Garuda",
+        ["Mistral Shriek"] = "Garuda", ["Friction"] = "Garuda", ["Aerial Blast"] = "Garuda",
+        ["Sister Block"] = "Garuda", ["Sister Tethers"] = "Garuda", ["Sister Teathers"] = "Garuda",
+        ["Hellfire"] = "Ifrit", ["Vulcan Burst"] = "Ifrit", ["Infernal Nails"] = "Ifrit",
+        ["Searing Wind"] = "Ifrit", ["Nail Detonation"] = "Ifrit", ["Flaming Crush"] = "Ifrit",
+        ["Geocrush"] = "Titan", ["Earthen Fury"] = "Titan", ["Tumult"] = "Titan",
+        ["Rock Buster"] = "Titan", ["Mountain Buster"] = "Titan", ["Rock Slide"] = "Titan",
+        ["Freefire"] = "Magitek Bits", ["Ultima"] = "Magitek Bits",
+        ["Tank Purge"] = "The Ultima Weapon", ["Viscous Aetheroplasm"] = "The Ultima Weapon",
+        ["Wicked Wheel"] = "The Ultima Weapon", ["Wicked Tornado"] = "The Ultima Weapon", ["Mesohigh"] = "The Ultima Weapon",
+        ["Aetheric Boom"] = "The Ultima Weapon", ["Predation"] = "The Ultima Weapon", ["Annihilation"] = "The Ultima Weapon",
+        ["Suppression"] = "The Ultima Weapon", ["Primal Roulette"] = "The Ultima Weapon",
+    };
+
+    private static readonly Dictionary<string, string> UcobCastAliases = new(StringComparer.OrdinalIgnoreCase)
+    {
+        ["Plummet"] = "Plummet", ["Death Sentence"] = "Death Sentence", ["Fireball"] = "Fireball",
+        ["Generate"] = "Generate", ["Dalamud Dive"] = "Dalamud Dive", ["Bahamut's Claw"] = "Bahamut's Claw",
+        ["Ravensbeak"] = "Ravensbeak", ["Raven's Beak"] = "Ravensbeak", ["Gigaflare"] = "Gigaflare",
+        ["Flare Breath"] = "Flare Breath", ["Flatten"] = "Flatten", ["Quickmarch"] = "Quickmarch",
+        ["Blackfire"] = "Blackfire", ["Fellruin"] = "Fellruin", ["Heavensfall"] = "Heavensfall",
+        ["Tenstrike"] = "Tenstrike", ["Octet"] = "Octet", ["Megaflare"] = "Megaflare",
+        ["Akh Morn"] = "Akh Morn", ["Morn Afah"] = "Morn Afah",
+    };
+
+    private static readonly Dictionary<string, string> UcobPhaseForAlias = new(StringComparer.OrdinalIgnoreCase)
+    {
+        ["Plummet"] = "Twintania", ["Death Sentence"] = "Twintania", ["Fireball"] = "Twintania", ["Generate"] = "Twintania",
+        ["Dalamud Dive"] = "Nael deus Darnus", ["Bahamut's Claw"] = "Nael deus Darnus", ["Ravensbeak"] = "Nael deus Darnus", ["Raven's Beak"] = "Nael deus Darnus",
+        ["Gigaflare"] = "Bahamut Prime", ["Flare Breath"] = "Bahamut Prime", ["Flatten"] = "Bahamut Prime",
+        ["Quickmarch"] = "Bahamut Prime", ["Blackfire"] = "Bahamut Prime", ["Fellruin"] = "Bahamut Prime",
+        ["Heavensfall"] = "Bahamut Prime", ["Tenstrike"] = "Bahamut Prime", ["Octet"] = "Bahamut Prime",
+        ["Megaflare"] = "Adds", ["Akh Morn"] = "Golden", ["Morn Afah"] = "Golden",
+    };
+
     private readonly List<PlannedMechanic> mechanics;
     private readonly Dictionary<string, List<PlannedMechanic>> tankPlans;
     private readonly Dictionary<string, List<PlannedMechanic>> healerPlans;
     private readonly Dictionary<string, string> castAliases;
     private readonly Dictionary<string, string> phaseForAlias;
+    private readonly IReadOnlyList<string> phaseOrder;
+    private readonly bool ucobTankPairRestriction;
     private readonly Dictionary<string, int> occurrence = new(StringComparer.OrdinalIgnoreCase);
     private string? activePhase;
 
-    private FruPlan(List<PlannedMechanic> mechanics, Dictionary<string, List<PlannedMechanic>> tankPlans, Dictionary<string, List<PlannedMechanic>> healerPlans, Dictionary<string, string> castAliases, Dictionary<string, string> phaseForAlias)
+    private FruPlan(List<PlannedMechanic> mechanics, Dictionary<string, List<PlannedMechanic>> tankPlans, Dictionary<string, List<PlannedMechanic>> healerPlans, Dictionary<string, string> castAliases, Dictionary<string, string> phaseForAlias, IReadOnlyList<string> phaseOrder, bool ucobTankPairRestriction)
     {
         this.mechanics = mechanics;
         this.tankPlans = tankPlans;
         this.healerPlans = healerPlans;
         this.castAliases = castAliases;
         this.phaseForAlias = phaseForAlias;
+        this.phaseOrder = phaseOrder;
+        this.ucobTankPairRestriction = ucobTankPairRestriction;
     }
 
-    public static FruPlan Load(string path, bool tea = false)
+    public static FruPlan Load(string path, string ultimate = "FRU")
     {
+        var (phaseTabs, aliases, phases) = ultimate switch
+        {
+            "TEA" => (TeaPhaseTabs, TeaCastAliases, TeaPhaseForAlias),
+            "UWU" => (UwuPhaseTabs, UwuCastAliases, UwuPhaseForAlias),
+            "UCOB" => (UcobPhaseTabs, UcobCastAliases, UcobPhaseForAlias),
+            _ => (FruPhaseTabs, CastAliases, PhaseForAlias),
+        };
         using var doc = JsonDocument.Parse(File.ReadAllText(path));
         var all = new List<PlannedMechanic>();
         var tanks = new Dictionary<string, List<PlannedMechanic>>(StringComparer.OrdinalIgnoreCase);
@@ -119,14 +185,14 @@ internal sealed class FruPlan
         foreach (var sheet in doc.RootElement.GetProperty("sheets").EnumerateArray())
         {
             var sheetName = sheet.GetProperty("name").GetString() ?? string.Empty;
-            if ((tea ? TeaPhaseTabs : FruPhaseTabs).Contains(sheetName, StringComparer.OrdinalIgnoreCase))
+            if (phaseTabs.Contains(sheetName, StringComparer.OrdinalIgnoreCase))
                 all.AddRange(ReadPhaseSheet(sheet));
             else if (IsTankSheet(sheetName))
                 tanks[sheetName] = ReadCompSheet(sheet);
             else if (IsHealerSheet(sheetName))
                 healers[sheetName] = ReadHealerSheet(sheet);
         }
-        return new FruPlan(all, tanks, healers, tea ? TeaCastAliases : CastAliases, tea ? TeaPhaseForAlias : PhaseForAlias);
+        return new FruPlan(all, tanks, healers, aliases, phases, phaseTabs, ultimate == "UCOB");
     }
 
     public MitCall? Match(string castName, string job, string partySlot, string coTankJob, int leadDisplaySeconds)
@@ -136,8 +202,23 @@ internal sealed class FruPlan
 
         // Repeated casts such as J-Kick and Whirlwind occur in multiple TEA phases.
         // Keep matching the current phase when that phase has a corresponding row.
-        if (activePhase != null && mechanics.Any(m => m.Phase == activePhase && MatchesName(m.Name, alias)))
-            phase = activePhase;
+        if (activePhase != null)
+        {
+            if (mechanics.Any(m => m.Phase == activePhase && MatchesName(m.Name, alias)))
+                phase = activePhase;
+            else
+            {
+                var activeIndex = IndexOfPhase(activePhase);
+                var mappedIndex = IndexOfPhase(phase);
+                if (activeIndex >= 0 && mappedIndex >= 0 && mappedIndex < activeIndex)
+                {
+                    var nextPhase = phaseOrder.Skip(activeIndex + 1)
+                        .FirstOrDefault(candidate => mechanics.Any(m => m.Phase == candidate && MatchesName(m.Name, alias)));
+                    if (nextPhase == null) return null;
+                    phase = nextPhase;
+                }
+            }
+        }
 
         // Akh Morn appears in both P4 and P5. Keep it in P4 if that phase is already active;
         // the first Fulgent Blade explicitly switches the current phase to Pandora.
@@ -169,8 +250,13 @@ internal sealed class FruPlan
         occurrence[key] = index + 1;
 
         var advice = new List<string>();
-        if (selected.Assignments.TryGetValue(partySlot, out var roleAdvice) && !string.IsNullOrWhiteSpace(roleAdvice))
+        var canUseUcobTankExample = !ucobTankPairRestriction ||
+            partySlot == "Tank 1" && job.Equals("WAR", StringComparison.OrdinalIgnoreCase) && coTankJob.Equals("GNB", StringComparison.OrdinalIgnoreCase) ||
+            partySlot == "Tank 2" && job.Equals("GNB", StringComparison.OrdinalIgnoreCase) && coTankJob.Equals("WAR", StringComparison.OrdinalIgnoreCase);
+        if (canUseUcobTankExample && selected.Assignments.TryGetValue(partySlot, out var roleAdvice) && !string.IsNullOrWhiteSpace(roleAdvice))
             advice.Add(ExpandPartyMit(roleAdvice, job));
+        else if (ucobTankPairRestriction && IsTank(job) && (partySlot is "Tank 1" or "Tank 2"))
+            advice.Add("The source tank plan is a WAR MT / GNB OT example; adapt tank cooldowns for your composition.");
 
         if (IsTank(job) && (partySlot is "Tank 1" or "Tank 2"))
         {
@@ -356,6 +442,8 @@ internal sealed class FruPlan
         var withoutParen = Regex.Replace(value, @"\([^)]*\)", string.Empty);
         return Regex.Replace(withoutParen, @"[^a-zA-Z]", string.Empty).ToLowerInvariant();
     }
+
+    private int IndexOfPhase(string phase) => Array.FindIndex(phaseOrder.ToArray(), name => string.Equals(name, phase, StringComparison.OrdinalIgnoreCase));
 
     private static string ExpandPartyMit(string value, string job)
     {

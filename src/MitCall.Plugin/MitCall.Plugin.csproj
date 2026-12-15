@@ -1,6 +1,6 @@
 <Project Sdk="Dalamud.NET.Sdk/15.0.0">
   <PropertyGroup>
-    <Version>0.1.5</Version>
+    <Version>0.1.6</Version>
     <ImplicitUsings>enable</ImplicitUsings>
     <Author>alexy1223</Author>
     <Name>MitCall</Name>
@@ -16,6 +16,14 @@
     </Content>
     <Content Include="..\..\timelines\tea-mit-heal-source.json">
       <Link>tea-mit-heal-source.json</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="..\..\timelines\uwu-mit-source.json">
+      <Link>uwu-mit-source.json</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="..\..\timelines\ucob-mit-source.json">
+      <Link>ucob-mit-source.json</Link>
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
   </ItemGroup>

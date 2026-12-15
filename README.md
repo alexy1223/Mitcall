@@ -1,6 +1,6 @@
 # MitCall — Ultimate Dalamud Plugin
 
-MitCall displays mitigation recommendations for **Futures Rewritten (Ultimate)** or **The Epic of Alexander (Ultimate)**. Choose the active Ultimate in settings. FRU uses the selected **FRU Mit but Good** spreadsheet; TEA uses the **TEA Mit+Heal** LPDU/NAUR source sheet. Their exported data is in `timelines/`.
+MitCall displays mitigation recommendations for **Futures Rewritten (Ultimate)**, **The Epic of Alexander (Ultimate)**, **The Weapons Refrain (Ultimate)**, or **The Unending Coil of Bahamut (Ultimate)**. Choose the active Ultimate in settings. The source sheets are exported in `timelines/`.
 
 ## How it works
 
@@ -8,6 +8,8 @@ MitCall displays mitigation recommendations for **Futures Rewritten (Ultimate)**
 - Matches a cast name to a mechanic in the spreadsheet. The overlay shows the phase, mechanic, party slot, recommendation, and recent call history.
 - Expands “Party Mit” into an action appropriate for your job. Tank recommendations use the selected tank composition and MT/OT slot; healer recommendations use the corresponding healer sheet.
 - The source export also includes Double Caster & More, Double Shield, changelog, and credits tabs. Those are preserved as source data, but are not separate assignment profiles in the overlay.
+
+FRU includes job-composition and healer tabs. The UCoB plan follows a PUG recommendations sheet; its tank examples are for WAR MT / GNB OT. For other tank compositions MitCall tells tanks to adapt those cooldowns instead of showing the mismatched example.
 
 Calls appear when a recognized boss cast starts, providing the cast duration as advance notice. The time shown beside a mechanic is the spreadsheet's plan marker, not a countdown from the pull. Choose your party slot in settings. Tanks should also select their co-tank job. `Tank 1` is MT and `Tank 2` is OT. `Auto` selects a slot based on job, but cannot distinguish two tanks or healers with the same job.
 
@@ -38,4 +40,4 @@ GitHub Actions builds the plugin and updates `pluginmaster.json` when a version 
 
 ## Scope and notes
 
-MitCall is an overlay: it does not send game commands or activate actions for the player. Mechanic matching uses English client cast names and may need updates when the game or spreadsheet changes. Not every spreadsheet entry has its own cast; recommendations appear when a matched mechanic begins casting. The TEA sheet includes LPDU and NAUR edits, so follow the sheet's stated assignment notes when using it.
+MitCall is an overlay: it does not send game commands or activate actions for the player. Mechanic matching uses English client cast names and may need updates when the game or spreadsheet changes. Not every sheet event has a boss cast; only matched casts can trigger callouts. TEA includes LPDU/NAUR edits, while the UWU mitigation sheet is the community sheet by Ethel Malaguld and the UCoB source is a general PUG recommendations sheet. Check the linked source sheets for strategy-specific notes.
