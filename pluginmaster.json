@@ -3,17 +3,17 @@
     "Author": "alexy1223",
     "Name": "MitCall",
     "InternalName": "MitCall.Plugin",
-    "AssemblyVersion": "0.1.4.0",
+    "AssemblyVersion": "0.1.5.0",
     "TestingAssemblyVersion": null,
     "RepoUrl": "https://github.com/alexy1223/Mitcall",
     "ApplicableVersion": "any",
     "DalamudApiLevel": 15,
-    "Punchline": "FRU mitigation callouts for every job.",
-    "Description": "Shows FRU Mit but Good mitigation assignments for your job and party slot when a planned boss cast begins. Use /mitcall to open the overlay.",
+    "Punchline": "Ultimate mitigation callouts for every job.",
+    "Description": "Shows FRU or TEA mitigation assignments for your job and party slot when a planned boss cast begins. Use /mitcall to open the overlay.",
     "IsHide": false,
     "IsTestingExclusive": false,
     "DownloadLinkInstall": "https://github.com/alexy1223/Mitcall/releases/latest/download/latest.zip",
     "DownloadLinkUpdate": "https://github.com/alexy1223/Mitcall/releases/latest/download/latest.zip",
-    "LastUpdate": "1797342795"
+    "LastUpdate": "1797345989"
   }
 ]
