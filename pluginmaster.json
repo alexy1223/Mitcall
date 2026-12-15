@@ -3,7 +3,7 @@
     "Author": "alexy1223",
     "Name": "MitCall",
     "InternalName": "MitCall.Plugin",
-    "AssemblyVersion": "0.1.5.0",
+    "AssemblyVersion": "0.1.6.0",
     "TestingAssemblyVersion": null,
     "RepoUrl": "https://github.com/alexy1223/Mitcall",
     "ApplicableVersion": "any",
@@ -14,6 +14,6 @@
     "IsTestingExclusive": false,
     "DownloadLinkInstall": "https://github.com/alexy1223/Mitcall/releases/latest/download/latest.zip",
     "DownloadLinkUpdate": "https://github.com/alexy1223/Mitcall/releases/latest/download/latest.zip",
-    "LastUpdate": "1797345989"
+    "LastUpdate": "1797346987"
   }
 ]
