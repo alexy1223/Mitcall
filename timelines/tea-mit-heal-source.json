@@ -1,0 +1,1658 @@
+{
+  "sheets": [
+    {
+      "rows": [
+        {
+          "row": 5,
+          "cells": {
+            "D": {
+              "text": "P1: Living Liquid / Hand"
+            }
+          }
+        },
+        {
+          "row": 6,
+          "cells": {}
+        },
+        {
+          "row": 7,
+          "cells": {}
+        },
+        {
+          "row": 8,
+          "cells": {}
+        },
+        {
+          "row": 9,
+          "cells": {}
+        },
+        {
+          "row": 10,
+          "cells": {
+            "K": {
+              "text": "Phys Range"
+            },
+            "F": {
+              "text": "Sage"
+            },
+            "E": {
+              "text": "Scholar"
+            },
+            "D": {
+              "text": "Tank 2 (OT)"
+            },
+            "C": {
+              "text": "Tank 1 (MT)"
+            },
+            "M": {
+              "text": "Extras"
+            },
+            "G": {
+              "text": "White Mage"
+            },
+            "H": {
+              "text": "Astrologian"
+            },
+            "J": {
+              "text": "Melee 2"
+            },
+            "L": {
+              "text": "Caster"
+            },
+            "I": {
+              "text": "Melee 1"
+            }
+          }
+        },
+        {
+          "row": 11,
+          "cells": {}
+        },
+        {
+          "row": 12,
+          "cells": {
+            "F": {
+              "text": "ZoeEProg -8s"
+            },
+            "E": {
+              "text": "Succor"
+            },
+            "B": {
+              "text": "Prepull"
+            },
+            "C": {
+              "text": "90s -8s"
+            },
+            "G": {
+              "text": "Regen/Benison(MT) -5s"
+            },
+            "H": {
+              "text": "Horoscope/Intersection(MT) -15s /Star Place on Pull"
+            }
+          }
+        },
+        {
+          "row": 13,
+          "cells": {}
+        },
+        {
+          "row": 14,
+          "cells": {
+            "B": {
+              "text": "Fluid Swing"
+            },
+            "C": {
+              "text": "90s/Short/Reprisal"
+            },
+            "D": {
+              "text": "Short (to MT)"
+            },
+            "F": {
+              "text": "Kera"
+            },
+            "E": {
+              "text": "Soil/Dissipation"
+            }
+          }
+        },
+        {
+          "row": 15,
+          "cells": {}
+        },
+        {
+          "row": 16,
+          "cells": {
+            "F": {
+              "text": "Physis/Ixo"
+            },
+            "E": {
+              "text": "Indom"
+            },
+            "B": {
+              "text": "Cascade"
+            },
+            "C": {
+              "text": "Reprisal"
+            },
+            "M": {
+              "text": "PLD Wings"
+            },
+            "G": {
+              "text": "Assize/Benison(Ranged)"
+            },
+            "H": {
+              "text": "CU"
+            },
+            "I": {
+              "text": "Feint"
+            }
+          }
+        },
+        {
+          "row": 17,
+          "cells": {}
+        },
+        {
+          "row": 18,
+          "cells": {
+            "B": {
+              "text": "Fluid Swing"
+            },
+            "C": {
+              "text": "Invuln"
+            },
+            "H": {
+              "text": "Synastry+Benefic 2(MT)/ED(MT)"
+            },
+            "G": {
+              "text": "Benediction(MT)"
+            }
+          }
+        },
+        {
+          "row": 19,
+          "cells": {}
+        },
+        {
+          "row": 20,
+          "cells": {
+            "K": {
+              "text": "(Party Mit)"
+            },
+            "F": {
+              "text": "EProg/Holos/Kera/Ixo"
+            },
+            "E": {
+              "text": "Soil/Reci+Adlo/Deploy/Whisper"
+            },
+            "B": {
+              "text": "Doll Feeds"
+            },
+            "C": {
+              "text": "Party Mit"
+            },
+            "M": {
+              "text": "(Minne/Mantra)"
+            },
+            "G": {
+              "text": "Temperance/Plenary"
+            },
+            "H": {
+              "text": "Neutral/Horoscope/defensive Cards (Ranged)"
+            }
+          }
+        },
+        {
+          "row": 21,
+          "cells": {
+            "F": {
+              "text": "press Holos/Kera/Soil/Temperance once the first Doll AOE's go off"
+            }
+          }
+        },
+        {
+          "row": 22,
+          "cells": {
+            "K": {
+              "text": "(^ if MCH)"
+            },
+            "F": {
+              "text": "Tauro(OT)/Haima(MT)"
+            },
+            "E": {
+              "text": "Bless"
+            },
+            "D": {
+              "text": "120s/Reprisal/Short"
+            },
+            "C": {
+              "text": "120s/Short"
+            },
+            "B": {
+              "text": "Fluid Swing"
+            },
+            "G": {
+              "text": "Tetra(OT)"
+            },
+            "H": {
+              "text": "Intersection(MT)/Opposition"
+            }
+          }
+        },
+        {
+          "row": 23,
+          "cells": {}
+        },
+        {
+          "row": 24,
+          "cells": {
+            "F": {
+              "text": "Kardia+Soteria(OT)"
+            },
+            "E": {
+              "text": "Succor"
+            },
+            "D": {
+              "text": "(TBN on CD)"
+            },
+            "B": {
+              "text": "Protean 1"
+            },
+            "G": {
+              "text": "Assize/Benison(MT)"
+            },
+            "H": {
+              "text": "Star Place"
+            }
+          }
+        },
+        {
+          "row": 25,
+          "cells": {}
+        },
+        {
+          "row": 26,
+          "cells": {
+            "K": {
+              "text": "Party Mit"
+            },
+            "F": {
+              "text": "Panhaima/Kera/Physis"
+            },
+            "E": {
+              "text": "Soil/Illum/Seraph1"
+            },
+            "D": {
+              "text": "Party Mit/90s/Short"
+            },
+            "C": {
+              "text": "Reprisal/90s/Short"
+            },
+            "B": {
+              "text": "Splashes + Drainage"
+            },
+            "M": {
+              "text": "Dismantle"
+            },
+            "G": {
+              "text": "Asylum"
+            },
+            "J": {
+              "text": "Feint"
+            },
+            "L": {
+              "text": "Addle"
+            }
+          }
+        },
+        {
+          "row": 27,
+          "cells": {}
+        },
+        {
+          "row": 28,
+          "cells": {
+            "F": {
+              "text": "Ixo"
+            },
+            "E": {
+              "text": "Seraph2"
+            },
+            "D": {
+              "text": "Party Mit/90s"
+            },
+            "C": {
+              "text": "Reprisal/90s"
+            },
+            "B": {
+              "text": "Cascade"
+            },
+            "M": {
+              "text": "(^on LL)"
+            },
+            "L": {
+              "text": "(^on LL)"
+            },
+            "H": {
+              "text": "CU"
+            }
+          }
+        },
+        {
+          "row": 29,
+          "cells": {}
+        },
+        {
+          "row": 30,
+          "cells": {
+            "F": {
+              "text": "EProg/Kera"
+            },
+            "E": {
+              "text": "Excog(OT)/Soil/Bless/Succor"
+            },
+            "D": {
+              "text": "Short"
+            },
+            "C": {
+              "text": "Short (to OT)"
+            },
+            "B": {
+              "text": "Protean 2"
+            },
+            "G": {
+              "text": "Benison(OT)/Plenary/Assize"
+            },
+            "H": {
+              "text": "Intersection(OT)/Opposition"
+            },
+            "I": {
+              "text": "Feint"
+            }
+          }
+        },
+        {
+          "row": 31,
+          "cells": {}
+        },
+        {
+          "row": 32,
+          "cells": {
+            "G": {
+              "text": "Med2"
+            },
+            "H": {
+              "text": "Horoscope/AspHelios/Star Place(#6)"
+            },
+            "B": {
+              "text": "Limit Cut"
+            },
+            "F": {
+              "text": "EProg"
+            },
+            "E": {
+              "text": "Succor"
+            }
+          }
+        },
+        {
+          "row": 33,
+          "cells": {}
+        },
+        {
+          "row": 34,
+          "cells": {
+            "C": {
+              "text": "Note: Doll feeds and Protean 2 can be tough on Healers; Ranged DPS please use personals on Doll feeds, and Melee DPS please use personals on Protean 2! (Second Wind, Manaward, Radiant Aegis, Riddle of Earth, Shadeshift)"
+            }
+          }
+        },
+        {
+          "row": 35,
+          "cells": {}
+        },
+        {
+          "row": 36,
+          "cells": {}
+        },
+        {
+          "row": 37,
+          "cells": {}
+        },
+        {
+          "row": 38,
+          "cells": {}
+        }
+      ],
+      "name": "Living Liquid"
+    },
+    {
+      "rows": [
+        {
+          "row": 39,
+          "cells": {
+            "D": {
+              "text": "P2: Brute Justice / Cruise Chaser"
+            }
+          }
+        },
+        {
+          "row": 40,
+          "cells": {}
+        },
+        {
+          "row": 41,
+          "cells": {}
+        },
+        {
+          "row": 42,
+          "cells": {}
+        },
+        {
+          "row": 43,
+          "cells": {}
+        },
+        {
+          "row": 44,
+          "cells": {
+            "C": {
+              "text": "A tip for Soil/Kera timing is the Water Debuff-Timer, once the first one hits 14s press Soil/Kera and from there on CD to cover all. this is immediatly after Photon hits"
+            }
+          }
+        },
+        {
+          "row": 45,
+          "cells": {}
+        },
+        {
+          "row": 46,
+          "cells": {
+            "K": {
+              "text": "Phys Range"
+            },
+            "F": {
+              "text": "Sage"
+            },
+            "E": {
+              "text": "Scholar"
+            },
+            "D": {
+              "text": "Tank 2 (OT/CC-Tank)"
+            },
+            "C": {
+              "text": "Tank 1 (MT/BJ-Tank)"
+            },
+            "M": {
+              "text": "Extras"
+            },
+            "G": {
+              "text": "White Mage"
+            },
+            "H": {
+              "text": "Astrologian"
+            },
+            "J": {
+              "text": "Melee 2"
+            },
+            "L": {
+              "text": "Caster"
+            },
+            "I": {
+              "text": "Melee 1"
+            }
+          }
+        },
+        {
+          "row": 47,
+          "cells": {}
+        },
+        {
+          "row": 48,
+          "cells": {
+            "F": {
+              "text": "Kera/EProg"
+            },
+            "E": {
+              "text": "Soil/Succor"
+            },
+            "B": {
+              "text": "JKick"
+            },
+            "C": {
+              "text": "Party Mit"
+            },
+            "M": {
+              "text": "PLD Wings"
+            },
+            "H": {
+              "text": "CU"
+            }
+          }
+        },
+        {
+          "row": 49,
+          "cells": {}
+        },
+        {
+          "row": 50,
+          "cells": {
+            "F": {
+              "text": "Tauro(MT)/EProg"
+            },
+            "E": {
+              "text": "Bless/Whisper/Succor"
+            },
+            "D": {
+              "text": "Reprisal/Short"
+            },
+            "C": {
+              "text": "Party Mit/Short"
+            },
+            "B": {
+              "text": "Whirlwind"
+            },
+            "G": {
+              "text": "Benison(Tank)"
+            },
+            "H": {
+              "text": "Intersection(Tank)"
+            }
+          }
+        },
+        {
+          "row": 51,
+          "cells": {}
+        },
+        {
+          "row": 52,
+          "cells": {
+            "F": {
+              "text": "Kera/Physis/Ixo/ZoeEProg"
+            },
+            "E": {
+              "text": "Indom/Reci/Deploy/Dissipation"
+            },
+            "B": {
+              "text": "Photon"
+            },
+            "C": {
+              "text": "Rampart"
+            },
+            "M": {
+              "text": "(Minne/Mantra)"
+            },
+            "G": {
+              "text": "Asylum/Plenary"
+            },
+            "H": {
+              "text": "Horoscope/Opposition"
+            }
+          }
+        },
+        {
+          "row": 53,
+          "cells": {}
+        },
+        {
+          "row": 54,
+          "cells": {
+            "B": {
+              "text": "Water 1"
+            },
+            "J": {
+              "text": "Feint"
+            },
+            "C": {
+              "text": "System.Xml.XmlElement"
+            },
+            "H": {
+              "text": "Star Place"
+            },
+            "E": {
+              "text": "Soil/Succor"
+            }
+          }
+        },
+        {
+          "row": 55,
+          "cells": {}
+        },
+        {
+          "row": 56,
+          "cells": {
+            "K": {
+              "text": "Party Mit"
+            },
+            "F": {
+              "text": "Haima(OT)/Soteria(OT)/Holos"
+            },
+            "E": {
+              "text": "Excog(OT)"
+            },
+            "D": {
+              "text": "Kitchen Sink"
+            },
+            "B": {
+              "text": "Mines"
+            },
+            "G": {
+              "text": "Benison (OT)/Temperance"
+            },
+            "H": {
+              "text": "Intersection(OT)/defensive Cards (OT)"
+            }
+          }
+        },
+        {
+          "row": 57,
+          "cells": {
+            "K": {
+              "text": "(press it when"
+            }
+          }
+        },
+        {
+          "row": 58,
+          "cells": {
+            "K": {
+              "text": "Enum goes off)"
+            },
+            "F": {
+              "text": "Kera/Ixo"
+            },
+            "E": {
+              "text": "Soil/Succor"
+            },
+            "D": {
+              "text": "Party Mit"
+            },
+            "C": {
+              "text": "120s/Short"
+            },
+            "B": {
+              "text": "Water 2"
+            },
+            "G": {
+              "text": "Temperance"
+            },
+            "H": {
+              "text": "CU"
+            },
+            "L": {
+              "text": "Addle"
+            }
+          }
+        },
+        {
+          "row": 59,
+          "cells": {}
+        },
+        {
+          "row": 60,
+          "cells": {
+            "G": {
+              "text": "Benison(MT)"
+            },
+            "H": {
+              "text": "Intersection(MT)"
+            },
+            "B": {
+              "text": "Limit Cut + Flarethrower"
+            },
+            "L": {
+              "text": "(^on BJ)"
+            },
+            "F": {
+              "text": "Tauro(MT)"
+            }
+          }
+        },
+        {
+          "row": 61,
+          "cells": {}
+        },
+        {
+          "row": 62,
+          "cells": {
+            "F": {
+              "text": "Panhaima/Kera/Physis"
+            },
+            "E": {
+              "text": "Illum/Whisper/Seraph1/Soil"
+            },
+            "D": {
+              "text": "Reprisal"
+            },
+            "C": {
+              "text": "Party Mit"
+            },
+            "B": {
+              "text": "Whirlwind"
+            },
+            "M": {
+              "text": "Dismantle"
+            },
+            "G": {
+              "text": "Plenary"
+            },
+            "H": {
+              "text": "Neutral/Horoscope/Opposition"
+            }
+          }
+        },
+        {
+          "row": 63,
+          "cells": {}
+        },
+        {
+          "row": 64,
+          "cells": {
+            "F": {
+              "text": "Kardia(MT)"
+            },
+            "E": {
+              "text": "Succor/Seraph2"
+            },
+            "D": {
+              "text": "Short"
+            },
+            "C": {
+              "text": "Short"
+            },
+            "B": {
+              "text": "Water 3"
+            },
+            "M": {
+              "text": "(^on CC)"
+            },
+            "H": {
+              "text": "Neutral"
+            },
+            "I": {
+              "text": "Feint"
+            }
+          }
+        },
+        {
+          "row": 65,
+          "cells": {}
+        },
+        {
+          "row": 66,
+          "cells": {
+            "G": {
+              "text": "Asylum"
+            },
+            "H": {
+              "text": "Star Place"
+            },
+            "B": {
+              "text": "Gavel Lineup"
+            },
+            "F": {
+              "text": "Ixo"
+            },
+            "E": {
+              "text": "Fairy Tether"
+            }
+          }
+        },
+        {
+          "row": 67,
+          "cells": {}
+        },
+        {
+          "row": 68,
+          "cells": {
+            "F": {
+              "text": "Tauro(OT)/Druo(Tanks)"
+            },
+            "E": {
+              "text": "Soil/Excog (Tank)"
+            },
+            "B": {
+              "text": "Photon"
+            },
+            "C": {
+              "text": "Rampart"
+            },
+            "G": {
+              "text": "Benediction"
+            },
+            "H": {
+              "text": "Synastry+Benefic2(MT)/ED(OT)"
+            }
+          }
+        },
+        {
+          "row": 69,
+          "cells": {}
+        },
+        {
+          "row": 70,
+          "cells": {
+            "F": {
+              "text": "Kera/EDiag(Tanks)"
+            },
+            "E": {
+              "text": "Soil/Adlo"
+            },
+            "D": {
+              "text": "90s/Short"
+            },
+            "C": {
+              "text": "Reprisal/Short"
+            },
+            "B": {
+              "text": "Double Rocket Punch"
+            },
+            "M": {
+              "text": "PLD Wings"
+            },
+            "G": {
+              "text": "Benison(Tank)"
+            },
+            "H": {
+              "text": "CU/Intersection(Tank)"
+            }
+          }
+        },
+        {
+          "row": 71,
+          "cells": {}
+        },
+        {
+          "row": 72,
+          "cells": {
+            "J": {
+              "text": "Feint"
+            },
+            "M": {
+              "text": "(^to other Tank)"
+            },
+            "B": {
+              "text": "Whirlwind"
+            },
+            "D": {
+              "text": "Reprisal"
+            },
+            "F": {
+              "text": "EProg/Kera"
+            }
+          }
+        },
+        {
+          "row": 73,
+          "cells": {}
+        },
+        {
+          "row": 74,
+          "cells": {}
+        }
+      ],
+      "name": "Brute Justice / Cruise Chaser"
+    },
+    {
+      "rows": [
+        {
+          "row": 4,
+          "cells": {
+            "D": {
+              "text": "P3: Alexander Prime"
+            }
+          }
+        },
+        {
+          "row": 5,
+          "cells": {}
+        },
+        {
+          "row": 6,
+          "cells": {}
+        },
+        {
+          "row": 7,
+          "cells": {}
+        },
+        {
+          "row": 8,
+          "cells": {}
+        },
+        {
+          "row": 9,
+          "cells": {
+            "K": {
+              "text": "Phys Range"
+            },
+            "F": {
+              "text": "Sage"
+            },
+            "E": {
+              "text": "Scholar"
+            },
+            "D": {
+              "text": "Tank 2 (OT)"
+            },
+            "C": {
+              "text": "Tank 1 (MT)"
+            },
+            "M": {
+              "text": "Extras"
+            },
+            "G": {
+              "text": "White Mage"
+            },
+            "H": {
+              "text": "Astrologian"
+            },
+            "J": {
+              "text": "Melee 2"
+            },
+            "L": {
+              "text": "Caster"
+            },
+            "I": {
+              "text": "Melee 1"
+            }
+          }
+        },
+        {
+          "row": 10,
+          "cells": {}
+        },
+        {
+          "row": 11,
+          "cells": {
+            "B": {
+              "text": "Timestop"
+            },
+            "F": {
+              "text": "EProg"
+            },
+            "E": {
+              "text": "Succor"
+            }
+          }
+        },
+        {
+          "row": 12,
+          "cells": {}
+        },
+        {
+          "row": 13,
+          "cells": {
+            "B": {
+              "text": "Chastening Heat + Cleaves"
+            },
+            "D": {
+              "text": "Invuln"
+            },
+            "H": {
+              "text": "Intersection(Tank)/defensive Cards (Tank)"
+            }
+          }
+        },
+        {
+          "row": 14,
+          "cells": {}
+        },
+        {
+          "row": 15,
+          "cells": {
+            "K": {
+              "text": "Party Mit"
+            },
+            "F": {
+              "text": "Everything"
+            },
+            "E": {
+              "text": "Everything"
+            },
+            "D": {
+              "text": "Party Mit"
+            },
+            "C": {
+              "text": "Party Mit"
+            },
+            "B": {
+              "text": "Inception (Crystals Boom)"
+            },
+            "M": {
+              "text": "(Minne/Mantra)"
+            },
+            "G": {
+              "text": "Everything"
+            },
+            "H": {
+              "text": "Everything"
+            }
+          }
+        },
+        {
+          "row": 16,
+          "cells": {}
+        },
+        {
+          "row": 17,
+          "cells": {
+            "B": {
+              "text": "Super Jump"
+            },
+            "D": {
+              "text": "120s/90s"
+            },
+            "F": {
+              "text": "EDiag(Tanks)"
+            },
+            "E": {
+              "text": "Adlo(Tanks)"
+            }
+          }
+        },
+        {
+          "row": 18,
+          "cells": {}
+        },
+        {
+          "row": 19,
+          "cells": {
+            "F": {
+              "text": "Tauro"
+            },
+            "G": {
+              "text": "Benison(Tank)"
+            },
+            "D": {
+              "text": "Reprisal/Short(MT)"
+            },
+            "C": {
+              "text": "Kitchen Sink"
+            },
+            "B": {
+              "text": "Chastening Heat"
+            },
+            "H": {
+              "text": "Intersection(Tank)"
+            }
+          }
+        },
+        {
+          "row": 20,
+          "cells": {}
+        },
+        {
+          "row": 21,
+          "cells": {
+            "B": {
+              "text": "Cleaves"
+            },
+            "C": {
+              "text": "Invuln"
+            }
+          }
+        },
+        {
+          "row": 22,
+          "cells": {}
+        },
+        {
+          "row": 23,
+          "cells": {
+            "H": {
+              "text": "Horoscope/AspHelios/defensive Cards (DPS)"
+            },
+            "B": {
+              "text": "Wormhole"
+            },
+            "F": {
+              "text": "EProg/Kera"
+            },
+            "E": {
+              "text": "Succor/Soil"
+            }
+          }
+        },
+        {
+          "row": 24,
+          "cells": {}
+        },
+        {
+          "row": 25,
+          "cells": {
+            "F": {
+              "text": "EProg/Ixo"
+            },
+            "E": {
+              "text": "Succor/Bless"
+            },
+            "B": {
+              "text": "Post-Wormhole Stack"
+            },
+            "C": {
+              "text": "Party Mit (if 7 people)"
+            },
+            "G": {
+              "text": "Plenary"
+            },
+            "H": {
+              "text": "CU/Star Place"
+            }
+          }
+        },
+        {
+          "row": 26,
+          "cells": {}
+        },
+        {
+          "row": 27,
+          "cells": {
+            "F": {
+              "text": "EProg/Kera"
+            },
+            "E": {
+              "text": "Succor/Soil"
+            },
+            "B": {
+              "text": "Mega Holy"
+            },
+            "C": {
+              "text": "Reprisal(Late)"
+            },
+            "M": {
+              "text": "Dismantle"
+            },
+            "L": {
+              "text": "Addle(Late)"
+            },
+            "H": {
+              "text": "Opposition"
+            },
+            "I": {
+              "text": "Feint(Late)"
+            }
+          }
+        },
+        {
+          "row": 28,
+          "cells": {}
+        },
+        {
+          "row": 29,
+          "cells": {
+            "H": {
+              "text": "Horoscope"
+            },
+            "B": {
+              "text": "JKick"
+            },
+            "F": {
+              "text": "ZoeEProg/Ixo"
+            },
+            "E": {
+              "text": "Spreadlo"
+            }
+          }
+        },
+        {
+          "row": 30,
+          "cells": {}
+        },
+        {
+          "row": 31,
+          "cells": {
+            "G": {
+              "text": "Asylum"
+            },
+            "B": {
+              "text": "Jwaves (0-3)"
+            },
+            "F": {
+              "text": "EProg"
+            },
+            "E": {
+              "text": "Succor"
+            }
+          }
+        },
+        {
+          "row": 32,
+          "cells": {}
+        },
+        {
+          "row": 33,
+          "cells": {
+            "K": {
+              "text": "Party Mit"
+            },
+            "F": {
+              "text": "EProg/Panhaima/Kera"
+            },
+            "E": {
+              "text": "Succor/Soil/Illum/Seraph"
+            },
+            "D": {
+              "text": "Reprisal"
+            },
+            "C": {
+              "text": "Party Mit"
+            },
+            "B": {
+              "text": "Jwaves (4)"
+            },
+            "M": {
+              "text": "(Minne/Mantra)"
+            },
+            "G": {
+              "text": "Temperance"
+            },
+            "H": {
+              "text": "Neutral/AspHelios"
+            }
+          }
+        },
+        {
+          "row": 34,
+          "cells": {}
+        },
+        {
+          "row": 35,
+          "cells": {
+            "F": {
+              "text": "EProg/Holos/Physis"
+            },
+            "E": {
+              "text": "Succor/Bless"
+            },
+            "D": {
+              "text": "Party Mit"
+            },
+            "M": {
+              "text": "PLD Wings"
+            },
+            "B": {
+              "text": "Jwaves (6)"
+            },
+            "G": {
+              "text": "Plenary"
+            },
+            "H": {
+              "text": "CU/Star Place"
+            },
+            "J": {
+              "text": "Feint"
+            }
+          }
+        },
+        {
+          "row": 36,
+          "cells": {}
+        },
+        {
+          "row": 37,
+          "cells": {
+            "F": {
+              "text": "EProg/Ixo"
+            },
+            "E": {
+              "text": "Succor/Dissipate/Indom"
+            },
+            "B": {
+              "text": "Jwaves (8)"
+            },
+            "C": {
+              "text": "Reprisal"
+            },
+            "G": {
+              "text": "Med2/Cure3"
+            },
+            "H": {
+              "text": "AspHelios/Helios"
+            }
+          }
+        },
+        {
+          "row": 38,
+          "cells": {
+            "C": {
+              "text": "(whenever its up)"
+            }
+          }
+        },
+        {
+          "row": 39,
+          "cells": {
+            "B": {
+              "text": "Transition Raidwide"
+            },
+            "C": {
+              "text": "LB3"
+            },
+            "D": {
+              "text": "LB3"
+            },
+            "F": {
+              "text": "EProg/Kera"
+            },
+            "E": {
+              "text": "Soil/Succor"
+            }
+          }
+        },
+        {
+          "row": 40,
+          "cells": {}
+        },
+        {
+          "row": 41,
+          "cells": {
+            "C": {
+              "text": "Note: If a Warrior is in the party, both tanks can swap mits/roles for this phase."
+            }
+          }
+        },
+        {
+          "row": 42,
+          "cells": {}
+        },
+        {
+          "row": 43,
+          "cells": {}
+        },
+        {
+          "row": 44,
+          "cells": {}
+        }
+      ],
+      "name": "Alexander Prime"
+    },
+    {
+      "rows": [
+        {
+          "row": 45,
+          "cells": {
+            "D": {
+              "text": "P4: Perfect Alexander"
+            }
+          }
+        },
+        {
+          "row": 46,
+          "cells": {}
+        },
+        {
+          "row": 47,
+          "cells": {}
+        },
+        {
+          "row": 48,
+          "cells": {}
+        },
+        {
+          "row": 49,
+          "cells": {}
+        },
+        {
+          "row": 50,
+          "cells": {
+            "K": {
+              "text": "Phys Range"
+            },
+            "F": {
+              "text": "Sage"
+            },
+            "E": {
+              "text": "Scholar"
+            },
+            "D": {
+              "text": "Tank 2 (OT)"
+            },
+            "C": {
+              "text": "Tank 1 (MT)"
+            },
+            "M": {
+              "text": "Extras"
+            },
+            "G": {
+              "text": "White Mage"
+            },
+            "H": {
+              "text": "Astrologian"
+            },
+            "J": {
+              "text": "Melee 2"
+            },
+            "L": {
+              "text": "Caster"
+            },
+            "I": {
+              "text": "Melee 1"
+            }
+          }
+        },
+        {
+          "row": 51,
+          "cells": {}
+        },
+        {
+          "row": 52,
+          "cells": {
+            "K": {
+              "text": "Party Mit"
+            },
+            "F": {
+              "text": "Everything"
+            },
+            "E": {
+              "text": "Everything"
+            },
+            "D": {
+              "text": "Party Mit"
+            },
+            "C": {
+              "text": "Party Mit/Reprisal"
+            },
+            "B": {
+              "text": "Optical Sight (Stack/Spread)"
+            },
+            "M": {
+              "text": "Dismantle"
+            },
+            "G": {
+              "text": "Everything"
+            },
+            "H": {
+              "text": "Everything"
+            },
+            "J": {
+              "text": "Feint"
+            },
+            "L": {
+              "text": "Addle (Late)"
+            },
+            "I": {
+              "text": "Feint"
+            }
+          }
+        },
+        {
+          "row": 53,
+          "cells": {}
+        },
+        {
+          "row": 54,
+          "cells": {
+            "F": {
+              "text": "Kera/Haima(Tank)/Tauro(Tank)"
+            },
+            "E": {
+              "text": "Soil"
+            },
+            "D": {
+              "text": "Kitchen Sink"
+            },
+            "C": {
+              "text": "Kitchen Sink"
+            },
+            "B": {
+              "text": "Ordained Capital Punishment"
+            },
+            "G": {
+              "text": "Benison(Tank)"
+            },
+            "H": {
+              "text": "CU/Intersection(Tank)"
+            }
+          }
+        },
+        {
+          "row": 55,
+          "cells": {}
+        },
+        {
+          "row": 56,
+          "cells": {
+            "F": {
+              "text": "Kera/EProg"
+            },
+            "E": {
+              "text": "Succor"
+            },
+            "D": {
+              "text": "Party Mit"
+            },
+            "B": {
+              "text": "Fate Calibration Beta"
+            },
+            "G": {
+              "text": "Plenary/Asylum"
+            },
+            "H": {
+              "text": "Horoscope/AspHelios"
+            }
+          }
+        },
+        {
+          "row": 57,
+          "cells": {}
+        },
+        {
+          "row": 58,
+          "cells": {
+            "G": {
+              "text": "Benediction(Tank)"
+            },
+            "B": {
+              "text": "Ordained Capital Punishment"
+            },
+            "D": {
+              "text": "Invuln"
+            }
+          }
+        },
+        {
+          "row": 59,
+          "cells": {}
+        },
+        {
+          "row": 60,
+          "cells": {
+            "F": {
+              "text": "Panhaima/Kera/ZoeEProg"
+            },
+            "E": {
+              "text": "Spreadlo/Soil/Bless"
+            },
+            "B": {
+              "text": "Irresistable Grace 1"
+            },
+            "C": {
+              "text": "Party Mit/Reprisal"
+            },
+            "M": {
+              "text": "PLD Wings"
+            },
+            "G": {
+              "text": "Temperance"
+            },
+            "H": {
+              "text": "Neutral"
+            },
+            "L": {
+              "text": "Addle"
+            },
+            "I": {
+              "text": "Feint"
+            }
+          }
+        },
+        {
+          "row": 61,
+          "cells": {}
+        },
+        {
+          "row": 62,
+          "cells": {
+            "B": {
+              "text": "Ordained Capital Punishment"
+            },
+            "C": {
+              "text": "Invuln"
+            }
+          }
+        },
+        {
+          "row": 63,
+          "cells": {}
+        },
+        {
+          "row": 64,
+          "cells": {
+            "K": {
+              "text": "Party Mit"
+            },
+            "F": {
+              "text": "Holos/Kera/EProg"
+            },
+            "E": {
+              "text": "Seraph/Illum/Soil"
+            },
+            "D": {
+              "text": "Party Mit/Reprisal"
+            },
+            "M": {
+              "text": "Dismantle"
+            },
+            "B": {
+              "text": "Irresistable Grace 2"
+            },
+            "G": {
+              "text": "Asylum/Plenary"
+            },
+            "H": {
+              "text": "CU"
+            },
+            "J": {
+              "text": "Feint"
+            }
+          }
+        },
+        {
+          "row": 65,
+          "cells": {}
+        },
+        {
+          "row": 66,
+          "cells": {}
+        },
+        {
+          "row": 67,
+          "cells": {}
+        }
+      ],
+      "name": "Perfect Alexander"
+    }
+  ],
+  "id": "tea-lpdu",
+  "name": "TEA Mit+Heal (LPDU/NAUR source)",
+  "source": "https://docs.google.com/spreadsheets/d/1A58RflNeNq9mesuvSEcQzIvQ3MwOGyvPRi5khNACrc8/edit"
+}

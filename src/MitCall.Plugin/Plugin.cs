@@ -27,13 +27,13 @@ public sealed class Plugin : IDalamudPlugin
     [PluginService] internal static IPluginLog Log { get; private set; } = null!;
 
     private const string Command = "/mitcall";
-    private const string FruDutyName = "Futures Rewritten (Ultimate)";
     private readonly Dictionary<ulong, uint> casting = [];
     private readonly Queue<MitCall> history = [];
-    private FruPlan? plan;
+    private FruPlan? fruPlan;
+    private FruPlan? teaPlan;
     private MainWindow? mainWindow;
     private ConfigWindow? configWindow;
-    private bool isFru;
+    private bool isSelectedUltimate;
     private bool wasInCombat;
     private MitCall? previewCall;
     private DateTime previewExpiresAt;
@@ -41,6 +41,7 @@ public sealed class Plugin : IDalamudPlugin
     public Configuration Configuration { get; }
     public WindowSystem WindowSystem { get; } = new("MitCall");
     public string? PlanLoadError { get; private set; }
+    public string SelectedUltimateName => Configuration.SelectedUltimate == "TEA" ? "The Epic of Alexander (Ultimate)" : "Futures Rewritten (Ultimate)";
     public MitCall? CurrentCall { get; private set; }
     public MitCall? PreviewCall => previewCall != null && DateTime.Now < previewExpiresAt ? previewCall : null;
     public IReadOnlyCollection<MitCall> History => history;
@@ -56,16 +57,35 @@ public sealed class Plugin : IDalamudPlugin
             Configuration.LockOverlayPosition = false;
             Configuration.Save();
         }
-        var dataPath = Path.Combine(PluginInterface.AssemblyLocation.Directory?.FullName ?? string.Empty, "fru-fmbg-source.json");
+        if (Configuration.Version < 4)
+        {
+            Configuration.Version = 4;
+            Configuration.SelectedUltimate = "FRU";
+            Configuration.Save();
+        }
+        if (Configuration.SelectedUltimate is not ("FRU" or "TEA")) Configuration.SelectedUltimate = "FRU";
+        var dataDirectory = PluginInterface.AssemblyLocation.Directory?.FullName ?? string.Empty;
         try
         {
-            plan = FruPlan.Load(dataPath);
+            fruPlan = FruPlan.Load(Path.Combine(dataDirectory, "fru-fmbg-source.json"));
         }
         catch (Exception ex)
         {
             PlanLoadError = ex.Message;
             Log.Error(ex, "Could not load the FRU mitigation plan.");
         }
+        try
+        {
+            teaPlan = FruPlan.Load(Path.Combine(dataDirectory, "tea-mit-heal-source.json"), tea: true);
+        }
+        catch (Exception ex)
+        {
+            Log.Error(ex, "Could not load the TEA mitigation plan.");
+            if (Configuration.SelectedUltimate == "TEA") PlanLoadError = ex.Message;
+        }
+        PlanLoadError = Configuration.SelectedUltimate == "TEA"
+            ? (teaPlan == null ? PlanLoadError ?? "The TEA plan could not be loaded." : null)
+            : (fruPlan == null ? PlanLoadError ?? "The FRU plan could not be loaded." : null);
 
         mainWindow = new MainWindow(this);
         configWindow = new ConfigWindow(this);
@@ -135,6 +155,16 @@ public sealed class Plugin : IDalamudPlugin
         Configuration.Save();
     }
 
+    public void SetSelectedUltimate(string selected)
+    {
+        if (selected is not ("FRU" or "TEA") || Configuration.SelectedUltimate == selected) return;
+        Configuration.SelectedUltimate = selected;
+        ResetRun();
+        PlanLoadError = selected == "TEA" ? (teaPlan == null ? "The TEA plan could not be loaded." : null) : (fruPlan == null ? "The FRU plan could not be loaded." : null);
+        Configuration.Save();
+        RefreshDutyState();
+    }
+
     public void StartPreview()
     {
         previewCall = new MitCall(
@@ -152,7 +182,8 @@ public sealed class Plugin : IDalamudPlugin
 
     public void ResetRun()
     {
-        plan?.Reset();
+        fruPlan?.Reset();
+        teaPlan?.Reset();
         casting.Clear();
         history.Clear();
         CurrentCall = null;
@@ -191,26 +222,26 @@ public sealed class Plugin : IDalamudPlugin
         {
             var dutyId = DutyState.ContentFinderCondition.RowId;
             var dutySheet = DataManager.GetExcelSheet<ContentFinderCondition>(Dalamud.Game.ClientLanguage.English);
+            var selected = Configuration.SelectedUltimate == "TEA";
+            var selectedText = selected ? "Epic of Alexander" : "Futures Rewritten";
             var dutyMatches = dutyId != 0 && dutySheet.TryGetRow(dutyId, out var duty) &&
-                              duty.Name.ToString().Contains(FruDutyName, StringComparison.OrdinalIgnoreCase);
-
-            var territoryMatches = false;
+                              duty.Name.ToString().Contains(selectedText, StringComparison.OrdinalIgnoreCase);
             var territorySheet = DataManager.GetExcelSheet<TerritoryType>(Dalamud.Game.ClientLanguage.English);
-            if (territorySheet.TryGetRow(ClientState.TerritoryType, out var territory))
-                territoryMatches = territory.PlaceName.Value.Name.ToString().Contains("Future Rewritten", StringComparison.OrdinalIgnoreCase);
-
-            var nowFru = dutyMatches || territoryMatches;
-            if (nowFru != isFru)
+            var territoryNeedle = selected ? "Alexander" : "Future Rewritten";
+            var territoryMatches = territorySheet.TryGetRow(ClientState.TerritoryType, out var territory) &&
+                                   territory.PlaceName.Value.Name.ToString().Contains(territoryNeedle, StringComparison.OrdinalIgnoreCase);
+            var nowSelected = dutyMatches || territoryMatches;
+            if (nowSelected != isSelectedUltimate)
             {
-                isFru = nowFru;
+                isSelectedUltimate = nowSelected;
                 ResetRun();
-                Log.Information("FRU duty detection: {Detected}", isFru);
+                Log.Information("{Ultimate} duty detection: {Detected}", Configuration.SelectedUltimate, isSelectedUltimate);
             }
         }
         catch (Exception ex)
         {
-            Log.Warning(ex, "Failed to inspect the current duty; the FRU overlay remains inactive until the next zone change.");
-            isFru = false;
+            Log.Warning(ex, "Failed to inspect the current duty; the selected Ultimate overlay remains inactive until the next zone change.");
+            isSelectedUltimate = false;
         }
     }
 
@@ -231,7 +262,8 @@ public sealed class Plugin : IDalamudPlugin
 
     private void OnFrameworkUpdate(IFramework framework)
     {
-        if (!isFru || plan == null) return;
+        var plan = ActivePlan;
+        if (!isSelectedUltimate || plan == null) return;
         foreach (var obj in ObjectTable)
         {
             if (obj is not IBattleChara battleChara || obj.ObjectKind != ObjectKind.BattleNpc)
@@ -256,11 +288,12 @@ public sealed class Plugin : IDalamudPlugin
             CurrentCall = call;
             history.Enqueue(call);
             while (history.Count > 6) history.Dequeue();
-            Log.Information("FRU call {Phase} / {Mechanic}: {Advice}", call.Phase, call.Mechanic, string.Join("; ", call.Advice));
+            Log.Information("{Ultimate} call {Phase} / {Mechanic}: {Advice}", Configuration.SelectedUltimate, call.Phase, call.Mechanic, string.Join("; ", call.Advice));
         }
     }
 
-    public bool IsFru => isFru;
+    private FruPlan? ActivePlan => Configuration.SelectedUltimate == "TEA" ? teaPlan : fruPlan;
+    public bool IsSelectedUltimate => isSelectedUltimate;
 
     public static string ResolvePartySlot(string job, string configured)
     {

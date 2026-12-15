@@ -10,7 +10,7 @@ internal sealed class MainWindow : Window, IDisposable
     private readonly Plugin plugin;
     private bool positionNeedsSave;
 
-    public MainWindow(Plugin plugin) : base("MitCall — FRU##MitCallMain", ImGuiWindowFlags.NoCollapse | ImGuiWindowFlags.NoScrollbar)
+    public MainWindow(Plugin plugin) : base("MitCall##MitCallMain", ImGuiWindowFlags.NoCollapse | ImGuiWindowFlags.NoScrollbar)
     {
         this.plugin = plugin;
         SizeConstraints = new WindowSizeConstraints
@@ -50,16 +50,16 @@ internal sealed class MainWindow : Window, IDisposable
     private void DrawOverlay()
     {
         var preview = plugin.PreviewCall;
-        if (plugin.Configuration.ShowOnlyInFru && !plugin.IsFru && preview == null)
+        if (plugin.Configuration.ShowOnlyInFru && !plugin.IsSelectedUltimate && preview == null)
         {
-            ImGui.Text("Enter Futures Rewritten (Ultimate) to activate MitCall.");
+            ImGui.Text($"Enter {plugin.SelectedUltimateName} to activate MitCall.");
             ImGui.TextDisabled("/mitcall cfg — open settings; /mitcall reset — reset the current pull.");
             return;
         }
 
-        ImGui.TextColored(new Vector4(0.55f, 0.85f, 1f, 1f), "MITCALL  /  FRU MIT BUT GOOD");
+        ImGui.TextColored(new Vector4(0.55f, 0.85f, 1f, 1f), $"MITCALL  /  {plugin.Configuration.SelectedUltimate}");
         ImGui.Separator();
-        ImGui.Text($"Duty: {(plugin.IsFru ? "FRU detected" : "FRU not detected")}    Job: {plugin.CurrentJob}    Party slot: {plugin.CurrentPartySlot}");
+        ImGui.Text($"Duty: {(plugin.IsSelectedUltimate ? "detected" : "not detected")}    Job: {plugin.CurrentJob}    Party slot: {plugin.CurrentPartySlot}");
 
         if (preview != null)
             ImGui.TextColored(new Vector4(0.55f, 0.85f, 1f, 1f), "PREVIEW MODE — sample call (15 seconds)");
@@ -75,8 +75,8 @@ internal sealed class MainWindow : Window, IDisposable
         if (call == null)
         {
             ImGui.Spacing();
-            ImGui.TextDisabled("Waiting for an FRU mechanic cast…");
-            ImGui.TextWrapped("When the boss begins a cast listed in the plan, the mitigation assigned to your job and party slot will appear here.");
+            ImGui.TextDisabled($"Waiting for a {plugin.Configuration.SelectedUltimate} mechanic cast…");
+            ImGui.TextWrapped("When the boss begins a cast listed in the selected plan, the mitigation assigned to your job and party slot will appear here.");
         }
         else
         {

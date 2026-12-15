@@ -1,10 +1,10 @@
-# MitCall — FRU Dalamud Plugin
+# MitCall — Ultimate Dalamud Plugin
 
-MitCall displays mitigation recommendations for **Futures Rewritten (Ultimate)**. It supports jobs across all roles and uses the selected **FRU Mit but Good** spreadsheet. The source export is in `timelines/fru-fmbg-source.json` and includes phase plans, six tank compositions, and healer plans.
+MitCall displays mitigation recommendations for **Futures Rewritten (Ultimate)** or **The Epic of Alexander (Ultimate)**. Choose the active Ultimate in settings. FRU uses the selected **FRU Mit but Good** spreadsheet; TEA uses the **TEA Mit+Heal** LPDU/NAUR source sheet. Their exported data is in `timelines/`.
 
 ## How it works
 
-- Detects FRU by duty or territory and watches boss casts through the Dalamud API.
+- Detects the selected Ultimate by duty or territory and watches boss casts through the Dalamud API.
 - Matches a cast name to a mechanic in the spreadsheet. The overlay shows the phase, mechanic, party slot, recommendation, and recent call history.
 - Expands “Party Mit” into an action appropriate for your job. Tank recommendations use the selected tank composition and MT/OT slot; healer recommendations use the corresponding healer sheet.
 - The source export also includes Double Caster & More, Double Shield, changelog, and credits tabs. Those are preserved as source data, but are not separate assignment profiles in the overlay.
@@ -17,7 +17,7 @@ To place the overlay anywhere, leave it unlocked and drag its title bar. Enable 
 
 1. In Dalamud, open **Settings → Experimental → Custom Plugin Repositories** and add: `https://raw.githubusercontent.com/alexy1223/Mitcall/main/pluginmaster.json`.
 2. Install MitCall from **Available Plugins**.
-3. In FRU, open the overlay with `/mitcall` or from the plugin menu.
+3. Enter the selected Ultimate, then open the overlay with `/mitcall` or from the plugin menu.
 4. Open settings with `/mitcall cfg`, select your party slot, and select your co-tank job if you are a tank.
 5. To preview the overlay without entering FRU, click **Preview alert (15 seconds)** in settings or run `/mitcall test`. The sample is labeled as a preview and does not appear in call history.
 6. `/mitcall reset` clears the call history and current pull sequence.
@@ -38,4 +38,4 @@ GitHub Actions builds the plugin and updates `pluginmaster.json` when a version 
 
 ## Scope and notes
 
-MitCall is an overlay: it does not send game commands or activate actions for the player. Mechanic matching uses English client cast names and may need updates when the game or spreadsheet changes. Not every spreadsheet entry has its own cast; tank and healer recommendations are attached to a matched mechanic. FRU LPDU is not yet implemented as a separate time-based schedule.
+MitCall is an overlay: it does not send game commands or activate actions for the player. Mechanic matching uses English client cast names and may need updates when the game or spreadsheet changes. Not every spreadsheet entry has its own cast; recommendations appear when a matched mechanic begins casting. The TEA sheet includes LPDU and NAUR edits, so follow the sheet's stated assignment notes when using it.

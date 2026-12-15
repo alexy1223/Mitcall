@@ -8,12 +8,13 @@ internal sealed class ConfigWindow : Window, IDisposable
     private readonly Plugin plugin;
     private static readonly string[] Slots = ["Auto", "Tank 1", "Tank 2", "Scholar", "Sage", "White Mage", "Astro", "Melee 1", "Melee 2", "Phys Range", "Caster", "Extras"];
     private static readonly string[] TankJobs = ["WAR", "PLD", "DRK", "GNB"];
+    private static readonly string[] UltimateLabels = ["FRU — Futures Rewritten", "TEA — The Epic of Alexander"];
 
     public ConfigWindow(Plugin plugin) : base("MitCall — Settings##MitCallConfig")
     {
         this.plugin = plugin;
-        Size = new System.Numerics.Vector2(400, 430);
-        SizeConstraints = new WindowSizeConstraints { MinimumSize = new System.Numerics.Vector2(370, 380), MaximumSize = new System.Numerics.Vector2(550, 650) };
+        Size = new System.Numerics.Vector2(430, 490);
+        SizeConstraints = new WindowSizeConstraints { MinimumSize = new System.Numerics.Vector2(390, 430), MaximumSize = new System.Numerics.Vector2(600, 700) };
     }
 
     public void Dispose() { }
@@ -21,6 +22,11 @@ internal sealed class ConfigWindow : Window, IDisposable
     public override void Draw()
     {
         var config = plugin.Configuration;
+        var ultimateIndex = config.SelectedUltimate == "TEA" ? 1 : 0;
+        if (ultimateIndex < 0) ultimateIndex = 0;
+        if (ImGui.Combo("Ultimate mitigation sheet", ref ultimateIndex, UltimateLabels, UltimateLabels.Length))
+            plugin.SetSelectedUltimate(ultimateIndex == 1 ? "TEA" : "FRU");
+
         var visible = config.IsVisible;
         if (ImGui.Checkbox("Show main overlay", ref visible))
         {
@@ -28,7 +34,7 @@ internal sealed class ConfigWindow : Window, IDisposable
         }
 
         var onlyFru = config.ShowOnlyInFru;
-        if (ImGui.Checkbox("Show overlay only in FRU", ref onlyFru))
+        if (ImGui.Checkbox("Show overlay only in selected Ultimate", ref onlyFru))
         {
             config.ShowOnlyInFru = onlyFru;
             config.Save();
@@ -44,7 +50,7 @@ internal sealed class ConfigWindow : Window, IDisposable
         if (ImGui.Button("Preview alert (15 seconds)"))
             plugin.StartPreview();
         ImGui.SameLine();
-        ImGui.TextDisabled("Try the overlay without entering FRU.");
+        ImGui.TextDisabled("Try the overlay without entering the selected Ultimate.");
 
         var locked = config.LockOverlayPosition;
         if (ImGui.Checkbox("Lock alert position", ref locked))
@@ -78,6 +84,8 @@ internal sealed class ConfigWindow : Window, IDisposable
         ImGui.Separator();
         ImGui.TextWrapped("Tank 1 = MT, Tank 2 = OT. Auto selects a sheet column based on your job; for melee jobs it selects Melee 1.");
         ImGui.TextWrapped("Unlock the overlay and drag its title bar to any position. Lock it to hide the window frame and background; only text remains and mouse clicks pass through to the game.");
-        ImGui.TextDisabled("Source: FRU Mit but Good. Calls appear when the boss starts casting.");
+        ImGui.TextDisabled(plugin.Configuration.SelectedUltimate == "TEA"
+            ? "Source: TEA Mit+Heal (LPDU/NAUR sheet). Calls appear when a matched boss cast starts."
+            : "Source: FRU Mit but Good. Calls appear when a matched boss cast starts.");
     }
 }

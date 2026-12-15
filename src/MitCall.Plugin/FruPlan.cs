@@ -8,7 +8,8 @@ public sealed record MitCall(string Phase, string Mechanic, string CastName, str
 
 internal sealed class FruPlan
 {
-    private static readonly string[] PhaseTabs = ["Fatebreaker", "Shiva", "Gaia", "Light and Dark", "Pandora"];
+    private static readonly string[] FruPhaseTabs = ["Fatebreaker", "Shiva", "Gaia", "Light and Dark", "Pandora"];
+    private static readonly string[] TeaPhaseTabs = ["Living Liquid", "Brute Justice / Cruise Chaser", "Alexander Prime", "Perfect Alexander"];
     private static readonly Dictionary<string, string> CastAliases = new(StringComparer.OrdinalIgnoreCase)
     {
         ["Cyclonic Break"] = "Cyclonic Break",
@@ -61,20 +62,55 @@ internal sealed class FruPlan
         ["Akh Morn"] = "Pandora", ["Fulgent Blade"] = "Pandora", ["Refulgent Blade"] = "Pandora", ["Wings Dark and Light"] = "Pandora", ["Polarizing Strikes"] = "Pandora", ["Pandora's Box"] = "Pandora",
     };
 
+    private static readonly Dictionary<string, string> TeaCastAliases = new(StringComparer.OrdinalIgnoreCase)
+    {
+        ["Fluid Swing"] = "Fluid Swing", ["Fluid Strike"] = "Fluid Swing", ["Cascade"] = "Cascade", ["Doll Feed"] = "Doll Feeds",
+        ["Protean Wave"] = "Protean", ["Drainage"] = "Splashes + Drainage", ["Limit Cut"] = "Limit Cut",
+        ["J Kick"] = "JKick", ["J-Kick"] = "JKick", ["Whirlwind"] = "Whirlwind", ["Photon"] = "Photon",
+        ["Water"] = "Water", ["Mines"] = "Mines", ["Flarethrower"] = "Flarethrower", ["Flamethrower"] = "Flarethrower", ["Gavel"] = "Gavel",
+        ["Double Rocket Punch"] = "Double Rocket Punch", ["Temporal Stasis"] = "Timestop", ["Timestop"] = "Timestop",
+        ["Chastening Heat"] = "Chastening Heat", ["Inception"] = "Inception", ["Super Jump"] = "Super Jump",
+        ["Wormhole"] = "Wormhole", ["Mega Holy"] = "Mega Holy", ["J Wave"] = "Jwaves", ["J-Wave"] = "Jwaves",
+        ["J Waves"] = "Jwaves", ["Ordained Motion"] = "Ordained", ["Ordained Capital Punishment"] = "Ordained Capital Punishment",
+        ["Optical Sight"] = "Optical Sight", ["Fate Calibration Beta"] = "Fate Calibration Beta",
+        ["Irresistible Grace"] = "Irresistable Grace", ["Irresistable Grace"] = "Irresistable Grace",
+    };
+
+    private static readonly Dictionary<string, string> TeaPhaseForAlias = new(StringComparer.OrdinalIgnoreCase)
+    {
+        ["Fluid Swing"] = "Living Liquid", ["Cascade"] = "Living Liquid", ["Doll Feed"] = "Living Liquid",
+        ["Protean Wave"] = "Living Liquid", ["Drainage"] = "Living Liquid", ["Limit Cut"] = "Living Liquid",
+        ["Fluid Strike"] = "Living Liquid", ["J Kick"] = "Brute Justice / Cruise Chaser", ["J-Kick"] = "Brute Justice / Cruise Chaser",
+        ["Whirlwind"] = "Brute Justice / Cruise Chaser", ["Photon"] = "Brute Justice / Cruise Chaser",
+        ["Water"] = "Brute Justice / Cruise Chaser", ["Mines"] = "Brute Justice / Cruise Chaser",
+        ["Flarethrower"] = "Brute Justice / Cruise Chaser", ["Flamethrower"] = "Brute Justice / Cruise Chaser", ["Gavel"] = "Brute Justice / Cruise Chaser",
+        ["Double Rocket Punch"] = "Brute Justice / Cruise Chaser", ["Temporal Stasis"] = "Alexander Prime",
+        ["Timestop"] = "Alexander Prime", ["Chastening Heat"] = "Alexander Prime", ["Inception"] = "Alexander Prime",
+        ["Super Jump"] = "Alexander Prime", ["Wormhole"] = "Alexander Prime", ["Mega Holy"] = "Alexander Prime",
+        ["J Wave"] = "Alexander Prime", ["J-Wave"] = "Alexander Prime", ["J Waves"] = "Alexander Prime",
+        ["Ordained Motion"] = "Perfect Alexander", ["Ordained Capital Punishment"] = "Perfect Alexander",
+        ["Optical Sight"] = "Perfect Alexander", ["Fate Calibration Beta"] = "Perfect Alexander",
+        ["Irresistible Grace"] = "Perfect Alexander", ["Irresistable Grace"] = "Perfect Alexander",
+    };
+
     private readonly List<PlannedMechanic> mechanics;
     private readonly Dictionary<string, List<PlannedMechanic>> tankPlans;
     private readonly Dictionary<string, List<PlannedMechanic>> healerPlans;
+    private readonly Dictionary<string, string> castAliases;
+    private readonly Dictionary<string, string> phaseForAlias;
     private readonly Dictionary<string, int> occurrence = new(StringComparer.OrdinalIgnoreCase);
     private string? activePhase;
 
-    private FruPlan(List<PlannedMechanic> mechanics, Dictionary<string, List<PlannedMechanic>> tankPlans, Dictionary<string, List<PlannedMechanic>> healerPlans)
+    private FruPlan(List<PlannedMechanic> mechanics, Dictionary<string, List<PlannedMechanic>> tankPlans, Dictionary<string, List<PlannedMechanic>> healerPlans, Dictionary<string, string> castAliases, Dictionary<string, string> phaseForAlias)
     {
         this.mechanics = mechanics;
         this.tankPlans = tankPlans;
         this.healerPlans = healerPlans;
+        this.castAliases = castAliases;
+        this.phaseForAlias = phaseForAlias;
     }
 
-    public static FruPlan Load(string path)
+    public static FruPlan Load(string path, bool tea = false)
     {
         using var doc = JsonDocument.Parse(File.ReadAllText(path));
         var all = new List<PlannedMechanic>();
@@ -83,20 +119,25 @@ internal sealed class FruPlan
         foreach (var sheet in doc.RootElement.GetProperty("sheets").EnumerateArray())
         {
             var sheetName = sheet.GetProperty("name").GetString() ?? string.Empty;
-            if (PhaseTabs.Contains(sheetName, StringComparer.OrdinalIgnoreCase))
+            if ((tea ? TeaPhaseTabs : FruPhaseTabs).Contains(sheetName, StringComparer.OrdinalIgnoreCase))
                 all.AddRange(ReadPhaseSheet(sheet));
             else if (IsTankSheet(sheetName))
                 tanks[sheetName] = ReadCompSheet(sheet);
             else if (IsHealerSheet(sheetName))
                 healers[sheetName] = ReadHealerSheet(sheet);
         }
-        return new FruPlan(all, tanks, healers);
+        return new FruPlan(all, tanks, healers, tea ? TeaCastAliases : CastAliases, tea ? TeaPhaseForAlias : PhaseForAlias);
     }
 
     public MitCall? Match(string castName, string job, string partySlot, string coTankJob, int leadDisplaySeconds)
     {
-        if (!CastAliases.TryGetValue(castName.Trim(), out var alias) || !PhaseForAlias.TryGetValue(castName.Trim(), out var phase))
+        if (!castAliases.TryGetValue(castName.Trim(), out var alias) || !phaseForAlias.TryGetValue(castName.Trim(), out var phase))
             return null;
+
+        // Repeated casts such as J-Kick and Whirlwind occur in multiple TEA phases.
+        // Keep matching the current phase when that phase has a corresponding row.
+        if (activePhase != null && mechanics.Any(m => m.Phase == activePhase && MatchesName(m.Name, alias)))
+            phase = activePhase;
 
         // Akh Morn appears in both P4 and P5. Keep it in P4 if that phase is already active;
         // the first Fulgent Blade explicitly switches the current phase to Pandora.
@@ -178,7 +219,7 @@ internal sealed class FruPlan
 
             if (name.StartsWith("P", StringComparison.OrdinalIgnoreCase) && name.Contains(':'))
                 continue;
-            if (string.IsNullOrWhiteSpace(name) || name.Equals("Notes", StringComparison.OrdinalIgnoreCase) || name.Equals(" ", StringComparison.Ordinal))
+            if (string.IsNullOrWhiteSpace(name) || name.Equals("Notes", StringComparison.OrdinalIgnoreCase) || name.Equals(" ", StringComparison.Ordinal) || name == "^")
                 continue;
 
             var assignments = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
@@ -307,7 +348,7 @@ internal sealed class FruPlan
     {
         var normalizedEvent = Normalize(eventName);
         var normalizedAlias = Normalize(alias);
-        return normalizedEvent.StartsWith(normalizedAlias, StringComparison.OrdinalIgnoreCase) || normalizedAlias.StartsWith(normalizedEvent, StringComparison.OrdinalIgnoreCase);
+        return normalizedEvent.Contains(normalizedAlias, StringComparison.OrdinalIgnoreCase) || normalizedAlias.Contains(normalizedEvent, StringComparison.OrdinalIgnoreCase);
     }
 
     private static string Normalize(string value)

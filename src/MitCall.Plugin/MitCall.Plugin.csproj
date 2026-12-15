@@ -1,17 +1,21 @@
 <Project Sdk="Dalamud.NET.Sdk/15.0.0">
   <PropertyGroup>
-    <Version>0.1.4</Version>
+    <Version>0.1.5</Version>
     <ImplicitUsings>enable</ImplicitUsings>
     <Author>alexy1223</Author>
     <Name>MitCall</Name>
-    <Punchline>FRU mitigation callouts for every job.</Punchline>
-    <Description>Shows FRU Mit but Good mitigation assignments for your job and party slot when a planned boss cast begins. Use /mitcall to open the overlay.</Description>
+    <Punchline>Ultimate mitigation callouts for every job.</Punchline>
+    <Description>Shows FRU or TEA mitigation assignments for your job and party slot when a planned boss cast begins. Use /mitcall to open the overlay.</Description>
     <RepoUrl>https://github.com/alexy1223/Mitcall</RepoUrl>
-    <Tags>mitigation;FRU;timeline</Tags>
+    <Tags>mitigation;FRU;TEA;timeline</Tags>
   </PropertyGroup>
   <ItemGroup>
     <Content Include="..\..\timelines\fru-fmbg-source.json">
       <Link>fru-fmbg-source.json</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="..\..\timelines\tea-mit-heal-source.json">
+      <Link>tea-mit-heal-source.json</Link>
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
   </ItemGroup>
