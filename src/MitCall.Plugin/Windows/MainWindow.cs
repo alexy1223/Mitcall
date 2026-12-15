@@ -7,7 +7,9 @@ namespace MitCall.Plugin.Windows;
 
 internal sealed class MainWindow : Window, IDisposable
 {
+    private const float AnchorMargin = 20f;
     private readonly Plugin plugin;
+    private bool repositionToAnchor;
 
     public MainWindow(Plugin plugin) : base("MitCall — FRU##MitCallMain", ImGuiWindowFlags.NoCollapse | ImGuiWindowFlags.NoScrollbar)
     {
@@ -20,6 +22,44 @@ internal sealed class MainWindow : Window, IDisposable
     }
 
     public void Dispose() { }
+
+    public void RepositionToAnchor() => repositionToAnchor = true;
+
+    public override void PreDraw()
+    {
+        if (plugin.Configuration.LockOverlayPosition)
+            Flags |= ImGuiWindowFlags.NoMove;
+        else
+            Flags &= ~ImGuiWindowFlags.NoMove;
+
+        if (!plugin.Configuration.LockOverlayPosition && !repositionToAnchor)
+            return;
+
+        var viewport = ImGui.GetMainViewport();
+        var topLeft = viewport.WorkPos;
+        var workSize = viewport.WorkSize;
+        var margin = new Vector2(AnchorMargin, AnchorMargin);
+        var anchor = plugin.Configuration.OverlayAnchor;
+        var position = anchor switch
+        {
+            "Top Left" => topLeft + margin,
+            "Top Right" => topLeft + new Vector2(workSize.X - AnchorMargin, AnchorMargin),
+            "Bottom Left" => topLeft + new Vector2(AnchorMargin, workSize.Y - AnchorMargin),
+            "Bottom Right" => topLeft + workSize - margin,
+            _ => topLeft + new Vector2(workSize.X - AnchorMargin, AnchorMargin),
+        };
+        var pivot = anchor switch
+        {
+            "Top Left" => Vector2.Zero,
+            "Top Right" => new Vector2(1f, 0f),
+            "Bottom Left" => new Vector2(0f, 1f),
+            "Bottom Right" => Vector2.One,
+            _ => new Vector2(1f, 0f),
+        };
+
+        ImGui.SetNextWindowPos(position, ImGuiCond.Always, pivot);
+        repositionToAnchor = false;
+    }
 
     public override void Draw()
     {

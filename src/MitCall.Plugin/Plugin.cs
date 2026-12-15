@@ -117,6 +117,20 @@ public sealed class Plugin : IDalamudPlugin
         Configuration.IsVisible = visible;
         Configuration.Save();
     }
+
+    public void SetOverlayAnchor(string anchor)
+    {
+        Configuration.OverlayAnchor = anchor;
+        mainWindow?.RepositionToAnchor();
+        Configuration.Save();
+    }
+
+    public void SetOverlayPositionLocked(bool locked)
+    {
+        Configuration.LockOverlayPosition = locked;
+        Configuration.Save();
+    }
+
     public void ToggleConfigUi() => configWindow?.Toggle();
 
     public void ResetRun()
