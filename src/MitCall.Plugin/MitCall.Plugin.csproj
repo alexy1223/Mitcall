@@ -1,11 +1,11 @@
 <Project Sdk="Dalamud.NET.Sdk/15.0.0">
   <PropertyGroup>
-    <Version>0.1.0</Version>
+    <Version>0.1.1</Version>
     <ImplicitUsings>enable</ImplicitUsings>
     <Author>alexy1223</Author>
     <Name>MitCall</Name>
-    <Punchline>Przypomina o mitach podczas FRU.</Punchline>
-    <Description>FRU Mit but Good: podpowiedzi dla joba i pozycji w party, wyświetlane po rozpoczęciu castu bossa. Otwórz /mitcall.</Description>
+    <Punchline>FRU mitigation callouts for every job.</Punchline>
+    <Description>Shows FRU Mit but Good mitigation assignments for your job and party slot when a planned boss cast begins. Use /mitcall to open the overlay.</Description>
     <RepoUrl>https://github.com/alexy1223/Mitcall</RepoUrl>
     <Tags>mitigation;FRU;timeline</Tags>
   </PropertyGroup>

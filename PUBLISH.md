@@ -1,17 +1,17 @@
-# Publikacja repozytorium MitCall
+# Publishing MitCall
 
-Pliki projektu, konfiguracja repozytorium Dalamud i workflow wydania są przygotowane lokalnie. Gałąź `main` i tag `v0.1.0` nie zostały jeszcze wysłane do GitHuba, ponieważ środowisko Codex nie uzyskało dostępu do Git Credential Managera.
+The English UI, source files, Dalamud repository index, and release workflow are prepared locally. Push the updated branch and new `v0.1.1` tag to publish this version.
 
-Otwórz PowerShell poza terminalem Codex w tym katalogu i wykonaj:
+Open PowerShell outside the Codex terminal in this directory and run:
 
 ```powershell
 git push -u origin main
-git push origin v0.1.0
+git push origin v0.1.1
 ```
 
-Jeśli Git Credential Manager zapyta, zaloguj się do GitHuba. Drugi push uruchomi GitHub Actions, które zbuduje ZIP, utworzy GitHub Release i zaktualizuje `pluginmaster.json`.
+If Git Credential Manager prompts you, sign in to GitHub. The second push triggers GitHub Actions to build the ZIP, create a GitHub Release, and update `pluginmaster.json`.
 
-Gdy workflow zakończy się powodzeniem, dodaj w ustawieniach Dalamud ten adres:
+After the workflow succeeds, add this URL in Dalamud settings:
 
 ```text
 https://raw.githubusercontent.com/alexy1223/Mitcall/main/pluginmaster.json

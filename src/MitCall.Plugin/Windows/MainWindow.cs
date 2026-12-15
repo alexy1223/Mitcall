@@ -25,18 +25,18 @@ internal sealed class MainWindow : Window, IDisposable
     {
         if (plugin.Configuration.ShowOnlyInFru && !plugin.IsFru)
         {
-            ImGui.Text("Wejdź do Futures Rewritten (Ultimate), aby aktywować MitCall.");
-            ImGui.TextDisabled("/mitcall cfg — ustawienia; /mitcall reset — reset pulla.");
+            ImGui.Text("Enter Futures Rewritten (Ultimate) to activate MitCall.");
+            ImGui.TextDisabled("/mitcall cfg — open settings; /mitcall reset — reset the current pull.");
             return;
         }
 
         ImGui.TextColored(new Vector4(0.55f, 0.85f, 1f, 1f), "MITCALL  /  FRU MIT BUT GOOD");
         ImGui.Separator();
-        ImGui.Text($"Duty: {(plugin.IsFru ? "FRU wykryte" : "FRU nie wykryte")}    Job: {plugin.CurrentJob}    Pozycja: {plugin.CurrentPartySlot}");
+        ImGui.Text($"Duty: {(plugin.IsFru ? "FRU detected" : "FRU not detected")}    Job: {plugin.CurrentJob}    Party slot: {plugin.CurrentPartySlot}");
 
         if (plugin.PlanLoadError != null)
         {
-            ImGui.TextColored(new Vector4(1f, 0.35f, 0.25f, 1f), "Nie udało się wczytać planu:");
+            ImGui.TextColored(new Vector4(1f, 0.35f, 0.25f, 1f), "Failed to load the mitigation plan:");
             ImGui.TextWrapped(plugin.PlanLoadError);
             return;
         }
@@ -45,8 +45,8 @@ internal sealed class MainWindow : Window, IDisposable
         if (call == null)
         {
             ImGui.Spacing();
-            ImGui.TextDisabled("Czekam na cast mechaniki FRU…");
-            ImGui.TextWrapped("Gdy boss zacznie cast z planu, poniżej pokaże się mit przypisany do Twojego joba i pozycji.");
+            ImGui.TextDisabled("Waiting for an FRU mechanic cast…");
+            ImGui.TextWrapped("When the boss begins a cast listed in the plan, the mitigation assigned to your job and party slot will appear here.");
         }
         else
         {
@@ -59,14 +59,14 @@ internal sealed class MainWindow : Window, IDisposable
             foreach (var advice in call.Advice)
                 ImGui.TextWrapped("→ " + advice);
             if (alpha)
-                ImGui.TextColored(new Vector4(1f, 0.36f, 0.28f, 1f), "MIT TERAZ");
+                ImGui.TextColored(new Vector4(1f, 0.36f, 0.28f, 1f), "USE MITIGATION NOW");
         }
 
         if (plugin.Configuration.ShowHistory)
         {
             ImGui.Spacing();
             ImGui.Separator();
-            ImGui.TextDisabled("Ostatnie call’e");
+            ImGui.TextDisabled("Recent calls");
             foreach (var item in plugin.History.Reverse().Take(5))
                 ImGui.TextDisabled($"{item.Phase} · {item.Mechanic} — {string.Join(", ", item.Advice)}");
         }

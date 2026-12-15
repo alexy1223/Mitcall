@@ -152,7 +152,7 @@ internal sealed class FruPlan
         }
 
         if (advice.Count == 0)
-            advice.Add("Brak osobnego przydziału dla tej pozycji w arkuszu.");
+            advice.Add("No assignment for this party slot in the sheet.");
 
         return new MitCall(phase, selected.Name, castName, selected.PlanTime, advice, DateTime.Now);
     }

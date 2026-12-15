@@ -1,38 +1,38 @@
-# MitCall — plugin Dalamud do FRU
+# MitCall — FRU Dalamud Plugin
 
-MitCall to plugin Dalamud, który wyświetla zalecenie użycia defensywy podczas odpowiedniej mechaniki w **Futures Rewritten (Ultimate)**. Obsługuje joby wszystkich ról. Plan bazuje na wskazanym arkuszu **FRU Mit but Good** i obejmuje jego zakładki faz, sześć kombinacji tanków oraz zakładki healerów. Zrzut źródła jest w `timelines/fru-fmbg-source.json`.
+MitCall displays mitigation recommendations for **Futures Rewritten (Ultimate)**. It supports jobs across all roles and uses the selected **FRU Mit but Good** spreadsheet. The source export is in `timelines/fru-fmbg-source.json` and includes phase plans, six tank compositions, and healer plans.
 
-## Jak działa
+## How it works
 
-- Plugin rozpoznaje FRU po duty/zonie i obserwuje rozpoczęcia castów przeciwników przez API Dalamud.
-- Nazwa castu dobiera mechanikę z arkusza. Overlay pokazuje fazę, mechanikę, slot drużynowy, rekomendację i historię ostatnich alertów.
-- „Party Mit” jest rozwijane do defensywy odpowiedniej dla joba. Dla tanków dostępne są dodatkowe przydziały zależne od składu tanków i pozycji MT/OT; dla healerów uwzględniane są indywidualne zakładki.
-- Arkusz zawiera również zakładki Double Caster & More, Double Shield, changelog i Credits; stanowią one część kopii źródłowej, ale nie są osobnymi profilami przydziałów w overlayu.
+- Detects FRU by duty or territory and watches boss casts through the Dalamud API.
+- Matches a cast name to a mechanic in the spreadsheet. The overlay shows the phase, mechanic, party slot, recommendation, and recent call history.
+- Expands “Party Mit” into an action appropriate for your job. Tank recommendations use the selected tank composition and MT/OT slot; healer recommendations use the corresponding healer sheet.
+- The source export also includes Double Caster & More, Double Shield, changelog, and credits tabs. Those are preserved as source data, but are not separate assignment profiles in the overlay.
 
-Alert pojawia się przy rozpoczęciu rozpoznanego castu, więc z wyprzedzeniem równym czasowi rzucania. Czas widoczny przy mechanice pochodzi z arkusza i jest tylko etykietą planu — nie służy jako licznik od pulla. Dla poprawnych przydziałów wybierz w ustawieniach slot drużynowy. Tanki ustawiają też skład drugiego tanka; `Tank 1` oznacza MT, `Tank 2` oznacza OT. `Auto` wybiera slot na podstawie joba, ale nie rozróżnia dwóch tanków ani healerów tego samego joba.
+Calls appear when a recognized boss cast starts, providing the cast duration as advance notice. The time shown beside a mechanic is the spreadsheet's plan marker, not a countdown from the pull. Choose your party slot in settings. Tanks should also select their co-tank job. `Tank 1` is MT and `Tank 2` is OT. `Auto` selects a slot based on job, but cannot distinguish two tanks or healers with the same job.
 
-## Użycie w grze
+## In-game setup
 
-1. W Dalamud otwórz **Settings → Experimental → Custom Plugin Repositories** i dodaj repozytorium: `https://raw.githubusercontent.com/alexy1223/Mitcall/main/pluginmaster.json`.
-2. W zakładce **Available Plugins** zainstaluj MitCall.
-3. W FRU otwórz overlay komendą `/mitcall` albo z menu pluginów.
-4. Otwórz ustawienia przez `/mitcall cfg`, ustaw slot, a jeśli grasz tankiem — również job co-tanka.
-5. `/mitcall reset` czyści historię i stan sekwencji bieżącego pulla.
+1. In Dalamud, open **Settings → Experimental → Custom Plugin Repositories** and add: `https://raw.githubusercontent.com/alexy1223/Mitcall/main/pluginmaster.json`.
+2. Install MitCall from **Available Plugins**.
+3. In FRU, open the overlay with `/mitcall` or from the plugin menu.
+4. Open settings with `/mitcall cfg`, select your party slot, and select your co-tank job if you are a tank.
+5. `/mitcall reset` clears the call history and current pull sequence.
 
-## Budowanie
+## Build
 
-Wymagany .NET SDK zgodny z aktualnym SDK Dalamud użytym w projekcie. Z katalogu głównego projektu:
+Requires the .NET SDK compatible with the Dalamud SDK used by this project. From the repository root:
 
 ```powershell
 dotnet build .\src\MitCall.Plugin\MitCall.Plugin.csproj -c Release
 ```
 
-Projekt korzysta z `Dalamud.NET.Sdk` i pakuje plugin przez SDK. Wynikowa paczka `latest.zip` zawiera assembly, manifest oraz plik danych planu i jest w `src/MitCall.Plugin/bin/Release/MitCall.Plugin/`.
+The project uses `Dalamud.NET.Sdk` to build and package the plugin. The generated `latest.zip` contains the assembly, manifest, and plan data and is written to `src/MitCall.Plugin/bin/Release/MitCall.Plugin/`.
 
-## Wydawanie aktualizacji
+## Publishing updates
 
-Workflow GitHub Actions buduje plugin i aktualizuje `pluginmaster.json` po wypchnięciu taga w formacie `vX.Y.Z`, np. `v0.1.1`. Upewnij się, że gałąź domyślna repozytorium to `main`, a w ustawieniach Actions dozwolone jest zapisywanie zawartości repo. Po zakończonym workflow klienci otrzymają paczkę z GitHub Releases.
+GitHub Actions builds the plugin and updates `pluginmaster.json` when a version tag in the form `vX.Y.Z` is pushed, for example `v0.1.1`. Keep `main` as the default branch and allow GitHub Actions to write repository contents. When the workflow succeeds, users can install or update MitCall from GitHub Releases.
 
-## Zakres i uwagi
+## Scope and notes
 
-Plugin działa jako overlay: nie wysyła komend do gry i nie wykonuje akcji za gracza. Dopasowanie mechanik korzysta z nazw castów klienta EN i może wymagać aktualizacji, gdy zmieni się gra albo arkusz. Nie każdy wpis arkusza jest osobnym castem; rekomendacje z zakładek tanków/healerów są dołączane do rozpoznanej mechaniki. Dane FRU LPDU nie są jeszcze wyliczane jako niezależny harmonogram czasowy.
+MitCall is an overlay: it does not send game commands or activate actions for the player. Mechanic matching uses English client cast names and may need updates when the game or spreadsheet changes. Not every spreadsheet entry has its own cast; tank and healer recommendations are attached to a matched mechanic. FRU LPDU is not yet implemented as a separate time-based schedule.
