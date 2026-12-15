@@ -45,6 +45,14 @@ public sealed class Plugin : IDalamudPlugin
     public Plugin()
     {
         Configuration = PluginInterface.GetPluginConfig() as Configuration ?? new Configuration();
+        if (Configuration.Version < 3)
+        {
+            Configuration.Version = 3;
+            Configuration.OverlayPositionX = 40f;
+            Configuration.OverlayPositionY = 40f;
+            Configuration.LockOverlayPosition = false;
+            Configuration.Save();
+        }
         var dataPath = Path.Combine(PluginInterface.AssemblyLocation.Directory?.FullName ?? string.Empty, "fru-fmbg-source.json");
         try
         {
@@ -115,13 +123,6 @@ public sealed class Plugin : IDalamudPlugin
     {
         if (mainWindow != null) mainWindow.IsOpen = visible;
         Configuration.IsVisible = visible;
-        Configuration.Save();
-    }
-
-    public void SetOverlayAnchor(string anchor)
-    {
-        Configuration.OverlayAnchor = anchor;
-        mainWindow?.RepositionToAnchor();
         Configuration.Save();
     }
 
