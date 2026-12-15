@@ -1,0 +1,343 @@
+using System.Text.Json;
+using System.Text.RegularExpressions;
+
+namespace MitCall.Plugin;
+
+internal sealed record PlannedMechanic(string Phase, string Name, string? PlanTime, Dictionary<string, string> Assignments);
+public sealed record MitCall(string Phase, string Mechanic, string CastName, string? PlanTime, IReadOnlyList<string> Advice, DateTime SeenAt);
+
+internal sealed class FruPlan
+{
+    private static readonly string[] PhaseTabs = ["Fatebreaker", "Shiva", "Gaia", "Light and Dark", "Pandora"];
+    private static readonly Dictionary<string, string> CastAliases = new(StringComparer.OrdinalIgnoreCase)
+    {
+        ["Cyclonic Break"] = "Cyclonic Break",
+        ["Utopian Sky"] = "Utopian Sky",
+        ["Burnished Glory"] = "Burnished Glory",
+        ["Fall of Faith"] = "Fall of Faith",
+        ["Powder Mark Trail"] = "Powder Mark Trail",
+        ["Burn Mark"] = "Burn Mark",
+        ["Diamond Dust"] = "Diamond Dust",
+        ["Quadruple Slap"] = "Quadruple Slap",
+        ["Sinbound Holy"] = "Sinbound Holy",
+        ["Hallowed Ray"] = "Hallowed Ray",
+        ["Mirror Image"] = "Mirror Mirror",
+        ["Mirror, Mirror"] = "Mirror Mirror",
+        ["Banish III"] = "Banish III",
+        ["Light Rampant"] = "Light Rampant",
+        ["House of Light"] = "House of Light",
+        ["Absolute Zero"] = "Absolute Zero",
+        ["Ultimate Relativity"] = "Ultimate Relativity",
+        ["Shell Crusher"] = "Shell Crusher",
+        ["Shockwave Pulsar"] = "Shockwave Pulsar",
+        ["Dark Water"] = "Dark Water",
+        ["Dark Eruption"] = "Dark Eruption",
+        ["Memory's End"] = "Memory's End",
+        ["Black Halo"] = "Black Halo",
+        ["Darkest Dance"] = "Darkest Dance",
+        ["Darklit Dragonsong"] = "Darklit Dragonsong",
+        ["Somber Dance"] = "Somber Dance",
+        ["The Path of Light"] = "The Path of Light",
+        ["Path of Light"] = "The Path of Light",
+        ["Akh Morn"] = "Akh Morn",
+        ["Akh Morn Afah"] = "Akh Morn Afah",
+        ["Morn Afah"] = "Morn Afah",
+        ["Crystallize Time"] = "Crystallize Time",
+        ["Hallowed Wing"] = "Hallowed Wing",
+        ["Fulgent Blade"] = "Fulgent Blade",
+        ["Refulgent Blade"] = "Fulgent Blade",
+        ["Wings Dark and Light"] = "Wings Dark and Light",
+        ["Polarizing Strikes"] = "Polarizing Strikes",
+        ["Dark Water III"] = "Dark Water",
+        ["Pandora's Box"] = "Pandora's Box",
+    };
+
+    private static readonly Dictionary<string, string> PhaseForAlias = new(StringComparer.OrdinalIgnoreCase)
+    {
+        ["Cyclonic Break"] = "Fatebreaker", ["Utopian Sky"] = "Fatebreaker", ["Burnished Glory"] = "Fatebreaker", ["Fall of Faith"] = "Fatebreaker", ["Powder Mark Trail"] = "Fatebreaker", ["Burn Mark"] = "Fatebreaker",
+        ["Diamond Dust"] = "Shiva", ["Quadruple Slap"] = "Shiva", ["Sinbound Holy"] = "Shiva", ["Hallowed Ray"] = "Shiva", ["Mirror Image"] = "Shiva", ["Mirror, Mirror"] = "Shiva", ["Banish III"] = "Shiva", ["Light Rampant"] = "Shiva", ["House of Light"] = "Shiva", ["Absolute Zero"] = "Shiva",
+        ["Ultimate Relativity"] = "Gaia", ["Shell Crusher"] = "Gaia", ["Shockwave Pulsar"] = "Gaia", ["Dark Water"] = "Gaia", ["Dark Water III"] = "Gaia", ["Dark Eruption"] = "Gaia", ["Memory's End"] = "Gaia", ["Black Halo"] = "Gaia", ["Darkest Dance"] = "Gaia",
+        ["Darklit Dragonsong"] = "Light and Dark", ["Somber Dance"] = "Light and Dark", ["The Path of Light"] = "Light and Dark", ["Path of Light"] = "Light and Dark", ["Crystallize Time"] = "Light and Dark", ["Hallowed Wing"] = "Light and Dark", ["Morn Afah"] = "Light and Dark", ["Akh Morn Afah"] = "Light and Dark",
+        ["Akh Morn"] = "Pandora", ["Fulgent Blade"] = "Pandora", ["Refulgent Blade"] = "Pandora", ["Wings Dark and Light"] = "Pandora", ["Polarizing Strikes"] = "Pandora", ["Pandora's Box"] = "Pandora",
+    };
+
+    private readonly List<PlannedMechanic> mechanics;
+    private readonly Dictionary<string, List<PlannedMechanic>> tankPlans;
+    private readonly Dictionary<string, List<PlannedMechanic>> healerPlans;
+    private readonly Dictionary<string, int> occurrence = new(StringComparer.OrdinalIgnoreCase);
+    private string? activePhase;
+
+    private FruPlan(List<PlannedMechanic> mechanics, Dictionary<string, List<PlannedMechanic>> tankPlans, Dictionary<string, List<PlannedMechanic>> healerPlans)
+    {
+        this.mechanics = mechanics;
+        this.tankPlans = tankPlans;
+        this.healerPlans = healerPlans;
+    }
+
+    public static FruPlan Load(string path)
+    {
+        using var doc = JsonDocument.Parse(File.ReadAllText(path));
+        var all = new List<PlannedMechanic>();
+        var tanks = new Dictionary<string, List<PlannedMechanic>>(StringComparer.OrdinalIgnoreCase);
+        var healers = new Dictionary<string, List<PlannedMechanic>>(StringComparer.OrdinalIgnoreCase);
+        foreach (var sheet in doc.RootElement.GetProperty("sheets").EnumerateArray())
+        {
+            var sheetName = sheet.GetProperty("name").GetString() ?? string.Empty;
+            if (PhaseTabs.Contains(sheetName, StringComparer.OrdinalIgnoreCase))
+                all.AddRange(ReadPhaseSheet(sheet));
+            else if (IsTankSheet(sheetName))
+                tanks[sheetName] = ReadCompSheet(sheet);
+            else if (IsHealerSheet(sheetName))
+                healers[sheetName] = ReadHealerSheet(sheet);
+        }
+        return new FruPlan(all, tanks, healers);
+    }
+
+    public MitCall? Match(string castName, string job, string partySlot, string coTankJob, int leadDisplaySeconds)
+    {
+        if (!CastAliases.TryGetValue(castName.Trim(), out var alias) || !PhaseForAlias.TryGetValue(castName.Trim(), out var phase))
+            return null;
+
+        // Akh Morn appears in both P4 and P5. Keep it in P4 if that phase is already active;
+        // the first Fulgent Blade explicitly switches the current phase to Pandora.
+        if (alias == "Akh Morn" && string.Equals(activePhase, "Light and Dark", StringComparison.OrdinalIgnoreCase))
+            phase = "Light and Dark";
+
+        if (!string.Equals(activePhase, phase, StringComparison.OrdinalIgnoreCase))
+        {
+            activePhase = phase;
+            occurrence.Clear();
+        }
+
+        var key = phase + "|" + alias;
+        var candidates = mechanics.Where(m => m.Phase == phase && MatchesName(m.Name, alias)).ToList();
+        if (candidates.Count == 0 && IsTank(job) && (partySlot is "Tank 1" or "Tank 2"))
+        {
+            var composition = TankPlanKey(job, coTankJob);
+            var targetRole = partySlot == "Tank 1" ? "Main Tank" : "Off Tank";
+            if (composition != null && tankPlans.TryGetValue(composition, out var tankSheet))
+            {
+                var tankMechanic = tankSheet.FirstOrDefault(m => MatchesName(m.Name, alias) && m.Assignments.ContainsKey(job + " " + targetRole));
+                if (tankMechanic != null) candidates.Add(tankMechanic);
+            }
+        }
+        if (candidates.Count == 0) return null;
+
+        var index = occurrence.TryGetValue(key, out var seen) ? seen : 0;
+        var selected = candidates[Math.Min(index, candidates.Count - 1)];
+        occurrence[key] = index + 1;
+
+        var advice = new List<string>();
+        if (selected.Assignments.TryGetValue(partySlot, out var roleAdvice) && !string.IsNullOrWhiteSpace(roleAdvice))
+            advice.Add(ExpandPartyMit(roleAdvice, job));
+
+        if (IsTank(job) && (partySlot is "Tank 1" or "Tank 2"))
+        {
+            var comp = TankPlanKey(job, coTankJob);
+            if (comp != null && tankPlans.TryGetValue(comp, out var tankSheet))
+            {
+                var target = partySlot == "Tank 1" ? "Main Tank" : "Off Tank";
+                var personal = tankSheet.FirstOrDefault(m => MatchesName(m.Name, alias) && m.Assignments.TryGetValue(job + " " + target, out _));
+                if (personal != null && personal.Assignments.TryGetValue(job + " " + target, out var tankAdvice) && !string.IsNullOrWhiteSpace(tankAdvice))
+                    advice.Add("Tank plan: " + tankAdvice);
+            }
+        }
+
+        var healerSheet = HealerSheetName(job);
+        if (healerSheet != null && healerPlans.TryGetValue(healerSheet, out var healerSheetPlan))
+        {
+            var healerAdvice = healerSheetPlan.FirstOrDefault(m => MatchesName(m.Name, alias));
+            if (healerAdvice?.Assignments.TryGetValue("Healer", out var text) == true && !string.IsNullOrWhiteSpace(text))
+                advice.Add("Heal plan: " + text);
+        }
+
+        if (advice.Count == 0)
+            advice.Add("Brak osobnego przydziału dla tej pozycji w arkuszu.");
+
+        return new MitCall(phase, selected.Name, castName, selected.PlanTime, advice, DateTime.Now);
+    }
+
+    public void Reset() { occurrence.Clear(); activePhase = null; }
+
+    private static IEnumerable<PlannedMechanic> ReadPhaseSheet(JsonElement sheet)
+    {
+        var phase = sheet.GetProperty("name").GetString() ?? string.Empty;
+        PlannedMechanic? last = null;
+        var output = new List<PlannedMechanic>();
+        foreach (var row in sheet.GetProperty("rows").EnumerateArray())
+        {
+            var cells = row.GetProperty("cells");
+            var name = CellText(cells, "B");
+            var time = CellNumber(cells, "A");
+            if (time.HasValue && last != null)
+            {
+                var seconds = (int)Math.Round(time.Value * 1440);
+                last = last with { PlanTime = $"{seconds / 60}:{seconds % 60:00}" };
+                output[^1] = last;
+            }
+
+            if (name.StartsWith("P", StringComparison.OrdinalIgnoreCase) && name.Contains(':'))
+                continue;
+            if (string.IsNullOrWhiteSpace(name) || name.Equals("Notes", StringComparison.OrdinalIgnoreCase) || name.Equals(" ", StringComparison.Ordinal))
+                continue;
+
+            var assignments = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+            foreach (var col in new[] { "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M" })
+            {
+                var role = CellText(cells, col);
+                if (string.IsNullOrWhiteSpace(role)) continue;
+                var slot = col switch
+                {
+                    "C" => "Tank 1", "D" => "Tank 2", "E" => "Scholar", "F" => "Sage", "G" => "White Mage", "H" => "Astro",
+                    "I" => "Melee 1", "J" => "Melee 2", "K" => "Phys Range", "L" => "Caster", _ => "Extras",
+                };
+                assignments[slot] = role;
+            }
+            if (assignments.Count == 0) continue;
+            last = new PlannedMechanic(phase, name, null, assignments);
+            output.Add(last);
+        }
+        return output;
+    }
+
+    private static List<PlannedMechanic> ReadCompSheet(JsonElement sheet)
+    {
+        var rows = sheet.GetProperty("rows").EnumerateArray().ToArray();
+        string? mtJob = null, otJob = null;
+        foreach (var row in rows)
+        {
+            var cells = row.GetProperty("cells");
+            foreach (var prop in cells.EnumerateObject())
+            {
+                var txt = CellText(cells, prop.Name);
+                if (txt.EndsWith("(Main Tank)", StringComparison.OrdinalIgnoreCase)) mtJob = JobAbbreviation(txt);
+                if (txt.EndsWith("(Off Tank)", StringComparison.OrdinalIgnoreCase)) otJob = JobAbbreviation(txt);
+            }
+            if (mtJob != null && otJob != null) break;
+        }
+        if (mtJob == null || otJob == null) return [];
+
+        var headerCols = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+        foreach (var row in rows)
+        {
+            var cells = row.GetProperty("cells");
+            foreach (var prop in cells.EnumerateObject())
+            {
+                var txt = CellText(cells, prop.Name);
+                if (txt.EndsWith("(Main Tank)", StringComparison.OrdinalIgnoreCase) || txt.EndsWith("(Off Tank)", StringComparison.OrdinalIgnoreCase))
+                {
+                    var job = JobAbbreviation(txt);
+                    var role = txt.Contains("Main Tank", StringComparison.OrdinalIgnoreCase) ? "Main Tank" : "Off Tank";
+                    headerCols[job + " " + role] = prop.Name;
+                }
+            }
+        }
+        var output = new List<PlannedMechanic>();
+        foreach (var row in rows)
+        {
+            var cells = row.GetProperty("cells");
+            var eventName = CellText(cells, "B");
+            if (string.IsNullOrWhiteSpace(eventName) || eventName.Equals("Notes", StringComparison.OrdinalIgnoreCase) || eventName.StartsWith("P", StringComparison.OrdinalIgnoreCase) && eventName.Contains(':')) continue;
+            var assignments = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+            foreach (var (slot, col) in headerCols)
+            {
+                var text = CellText(cells, col);
+                if (!string.IsNullOrWhiteSpace(text)) assignments[slot] = text;
+            }
+            if (assignments.Count > 0) output.Add(new PlannedMechanic(string.Empty, eventName, null, assignments));
+        }
+        return output;
+    }
+
+    private static List<PlannedMechanic> ReadHealerSheet(JsonElement sheet)
+    {
+        var output = new List<PlannedMechanic>();
+        foreach (var row in sheet.GetProperty("rows").EnumerateArray())
+        {
+            var cells = row.GetProperty("cells");
+            var name = CellText(cells, "B");
+            var text = CellText(cells, "C");
+            if (string.IsNullOrWhiteSpace(name) || string.IsNullOrWhiteSpace(text) || name.Equals("Notes", StringComparison.OrdinalIgnoreCase) || name.StartsWith("Phase ", StringComparison.OrdinalIgnoreCase)) continue;
+            output.Add(new PlannedMechanic(sheet.GetProperty("name").GetString() ?? string.Empty, name, null, new Dictionary<string, string> { ["Healer"] = text }));
+        }
+        return output;
+    }
+
+    private static string CellText(JsonElement cells, string key)
+    {
+        if (!cells.TryGetProperty(key, out var cell) || !cell.TryGetProperty("text", out var text)) return string.Empty;
+        return text.GetString() ?? string.Empty;
+    }
+
+    private static double? CellNumber(JsonElement cells, string key)
+    {
+        if (cells.TryGetProperty(key, out var cell) && cell.TryGetProperty("number", out var value) && value.TryGetDouble(out var number)) return number;
+        return null;
+    }
+
+    private static bool IsTankSheet(string name) => new[] { "WARGNB", "WARPLD", "WARDRK", "GNBDRK", "GNBPLD", "PLDDRK" }.Contains(name, StringComparer.OrdinalIgnoreCase);
+    private static bool IsHealerSheet(string name) => new[] { "Scholar", "Sage", "White Mage", "Astrologian" }.Contains(name, StringComparer.OrdinalIgnoreCase);
+    private static bool IsTank(string job) => new[] { "WAR", "PLD", "DRK", "GNB" }.Contains(job, StringComparer.OrdinalIgnoreCase);
+
+    private static string? HealerSheetName(string job) => job.ToUpperInvariant() switch { "SCH" => "Scholar", "SGE" => "Sage", "WHM" => "White Mage", "AST" => "Astrologian", _ => null };
+
+    private static string? TankPlanKey(string job, string coTank)
+    {
+        if (!IsTank(job) || !IsTank(coTank) || job.Equals(coTank, StringComparison.OrdinalIgnoreCase)) return null;
+        var pair = string.Join("/", new[] { job.ToUpperInvariant(), coTank.ToUpperInvariant() }.OrderBy(x => x, StringComparer.Ordinal));
+        return pair switch
+        {
+            "GNB/WAR" => "WARGNB",
+            "PLD/WAR" => "WARPLD",
+            "DRK/WAR" => "WARDRK",
+            "DRK/GNB" => "GNBDRK",
+            "GNB/PLD" => "GNBPLD",
+            "DRK/PLD" => "PLDDRK",
+            _ => null,
+        };
+    }
+
+    private static string JobAbbreviation(string value)
+    {
+        var job = value.Split(' ')[0].ToUpperInvariant();
+        return job switch { "WARRIOR" => "WAR", "PALADIN" => "PLD", "DARK" => "DRK", "GUNBREAKER" => "GNB", _ => job };
+    }
+
+    private static bool MatchesName(string eventName, string alias)
+    {
+        var normalizedEvent = Normalize(eventName);
+        var normalizedAlias = Normalize(alias);
+        return normalizedEvent.StartsWith(normalizedAlias, StringComparison.OrdinalIgnoreCase) || normalizedAlias.StartsWith(normalizedEvent, StringComparison.OrdinalIgnoreCase);
+    }
+
+    private static string Normalize(string value)
+    {
+        var withoutParen = Regex.Replace(value, @"\([^)]*\)", string.Empty);
+        return Regex.Replace(withoutParen, @"[^a-zA-Z]", string.Empty).ToLowerInvariant();
+    }
+
+    private static string ExpandPartyMit(string value, string job)
+    {
+        if (!value.Contains("Party Mit", StringComparison.OrdinalIgnoreCase)) return value;
+        var action = job.ToUpperInvariant() switch
+        {
+            "WAR" => "Shake It Off",
+            "PLD" => "Divine Veil",
+            "DRK" => "Dark Missionary",
+            "GNB" => "Heart of Light",
+            "SCH" => "Expedient",
+            "SGE" => "Holos",
+            "WHM" => "Temperance",
+            "AST" => "Collective Unconscious",
+            "BRD" => "Troubadour",
+            "MCH" => "Tactician",
+            "DNC" => "Shield Samba",
+            "RDM" => "Magick Barrier",
+            "BLM" or "SMN" or "PCT" => "Addle",
+            "MNK" or "DRG" or "NIN" or "SAM" or "RPR" or "VPR" => "Feint",
+            _ => "party mitigation",
+        };
+        return Regex.Replace(value, "Party Mit", action, RegexOptions.IgnoreCase);
+    }
+}
+

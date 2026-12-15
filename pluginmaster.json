@@ -1,0 +1,19 @@
+[
+  {
+    "Author": "alexy1223",
+    "Name": "MitCall",
+    "InternalName": "MitCall.Plugin",
+    "AssemblyVersion": "0.1.0.0",
+    "TestingAssemblyVersion": null,
+    "RepoUrl": "https://github.com/alexy1223/Mitcall",
+    "ApplicableVersion": "any",
+    "DalamudApiLevel": 15,
+    "Punchline": "Przypomina o mitach podczas FRU.",
+    "Description": "FRU Mit but Good: podpowiedzi dla joba i pozycji w party, wyświetlane po rozpoczęciu castu bossa. Otwórz /mitcall.",
+    "IsHide": false,
+    "IsTestingExclusive": false,
+    "DownloadLinkInstall": "https://github.com/alexy1223/Mitcall/releases/latest/download/latest.zip",
+    "DownloadLinkUpdate": "https://github.com/alexy1223/Mitcall/releases/latest/download/latest.zip",
+    "LastUpdate": "1797379200"
+  }
+]

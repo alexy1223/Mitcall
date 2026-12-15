@@ -1,0 +1,70 @@
+name: Build and publish MitCall
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Build plugin package
+        shell: pwsh
+        run: |
+          Invoke-WebRequest -Uri https://goatcorp.github.io/dalamud-distrib/latest.zip -OutFile latest.zip
+          Expand-Archive -Force latest.zip "$env:APPDATA\XIVLauncher\addon\Hooks\dev"
+          $version = $env:GITHUB_REF_NAME -replace '^v', ''
+          dotnet build .\src\MitCall.Plugin\MitCall.Plugin.csproj -c Release -p:Version=$version
+
+      - name: Publish GitHub release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: src/MitCall.Plugin/bin/Release/MitCall.Plugin/latest.zip
+          generate_release_notes: true
+
+      - name: Update Dalamud repository index
+        shell: pwsh
+        env:
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          $manifestPath = '.\src\MitCall.Plugin\bin\Release\MitCall.Plugin.json'
+          $manifest = Get-Content $manifestPath -Raw | ConvertFrom-Json
+          $repo = "https://github.com/$env:GITHUB_REPOSITORY"
+          $download = "$repo/releases/latest/download/latest.zip"
+          $entry = [ordered]@{
+            Author = $manifest.Author
+            Name = $manifest.Name
+            InternalName = $manifest.InternalName
+            AssemblyVersion = $manifest.AssemblyVersion
+            TestingAssemblyVersion = $null
+            RepoUrl = $repo
+            ApplicableVersion = 'any'
+            DalamudApiLevel = $manifest.DalamudApiLevel
+            Punchline = $manifest.Punchline
+            Description = $manifest.Description
+            IsHide = $false
+            IsTestingExclusive = $false
+            DownloadLinkInstall = $download
+            DownloadLinkUpdate = $download
+            LastUpdate = [DateTimeOffset]::UtcNow.ToUnixTimeSeconds().ToString()
+          }
+          ConvertTo-Json -InputObject ([object[]]@($entry)) -Depth 10 | Set-Content -Path pluginmaster.json -Encoding utf8
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git fetch origin $env:DEFAULT_BRANCH
+          git switch $env:DEFAULT_BRANCH
+          git add pluginmaster.json
+          git commit -m "Update MitCall repository manifest to $($manifest.AssemblyVersion)"
+          git push origin $env:DEFAULT_BRANCH
