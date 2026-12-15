@@ -1,0 +1,937 @@
+{
+  "id": "ucob-lpdu",
+  "name": "UCoB Recommended Mitigation (PUG)",
+  "sheets": [
+    {
+      "name": "Twintania",
+      "rows": [
+        {
+          "cells": {
+            "G": {
+              "text": "Plenary"
+            },
+            "H": {
+              "text": "CU"
+            },
+            "F": {
+              "text": "Zoe Eukprog + Kerachole"
+            },
+            "K": {
+              "text": "Party Mit"
+            },
+            "B": {
+              "text": "Fireball 1"
+            },
+            "E": {
+              "text": "Deploy + Soil"
+            }
+          },
+          "row": 1
+        },
+        {
+          "cells": {
+            "G": {
+              "text": "Plenary"
+            },
+            "L": {
+              "text": "Addle"
+            },
+            "H": {
+              "text": "CU"
+            },
+            "F": {
+              "text": "Eukprog + Kerachole"
+            },
+            "J": {
+              "text": "Feint"
+            },
+            "B": {
+              "text": "Fireball 2"
+            },
+            "E": {
+              "text": "Fey Illum + Soil + Succor"
+            },
+            "I": {
+              "text": "Feint"
+            }
+          },
+          "row": 2
+        },
+        {
+          "cells": {
+            "C": {
+              "text": "Rampart + Thrill; Shake it Off"
+            },
+            "D": {
+              "text": "Heart of Light"
+            },
+            "B": {
+              "text": "Plummet 1"
+            }
+          },
+          "row": 3
+        },
+        {
+          "cells": {
+            "C": {
+              "text": "Rampart + Vengeance + Raw Intuition + Reprisal; Shake it Off"
+            },
+            "D": {
+              "text": "Camouflage; Heart of Light"
+            },
+            "B": {
+              "text": "Death Sentence 1"
+            }
+          },
+          "row": 4
+        },
+        {
+          "cells": {
+            "C": {
+              "text": "Earliest you can shake is <15s on countdown"
+            },
+            "D": {
+              "text": "Nebula + Heart of Stone + Reprisal; Heart of Light after the first gcd"
+            },
+            "B": {
+              "text": "Death Sentence 2"
+            }
+          },
+          "row": 5
+        },
+        {
+          "cells": {
+            "B": {
+              "text": "Death Sentence 3"
+            },
+            "C": {
+              "text": "Rampart + Thrill + Raw Intuition + Reprisal"
+            }
+          },
+          "row": 6
+        },
+        {
+          "cells": {
+            "C": {
+              "text": "Reprisal"
+            },
+            "D": {
+              "text": "Rampart + Heart of Stone"
+            },
+            "B": {
+              "text": "Plummet 2"
+            }
+          },
+          "row": 7
+        },
+        {
+          "cells": {
+            "B": {
+              "text": "Plummet 3"
+            },
+            "D": {
+              "text": "Rampart + Camouflage + Reprisal"
+            }
+          },
+          "row": 8
+        }
+      ]
+    },
+    {
+      "name": "Nael deus Darnus",
+      "rows": [
+        {
+          "cells": {
+            "F": {
+              "text": "Eukprog (initial hit + dives)"
+            },
+            "K": {
+              "text": "Party Mit (optional)"
+            },
+            "B": {
+              "text": "Transition"
+            },
+            "E": {
+              "text": "Succor (initial hit + dives)"
+            }
+          },
+          "row": 1
+        },
+        {
+          "cells": {
+            "F": {
+              "text": "Eukprog"
+            },
+            "E": {
+              "text": "Succor"
+            },
+            "B": {
+              "text": "Quote 4 (spread or stack)"
+            }
+          },
+          "row": 2
+        },
+        {
+          "cells": {
+            "B": {
+              "text": "Dalamud Dive + Bahamut's Claw 1"
+            },
+            "D": {
+              "text": "Superbolide"
+            }
+          },
+          "row": 3
+        },
+        {
+          "cells": {
+            "C": {
+              "text": "Reprisal (If in > stack); Reprisal (If in > stack)"
+            },
+            "L": {
+              "text": "Addle (optional)"
+            },
+            "M": {
+              "text": "Dismantle (optional)"
+            },
+            "F": {
+              "text": "Zoe Eukprog + Kerachole"
+            },
+            "J": {
+              "text": "Feint (optional)"
+            },
+            "K": {
+              "text": "Party Mit"
+            },
+            "B": {
+              "text": "Quote 1 (In > out/stack)"
+            },
+            "E": {
+              "text": "Deploy + Soil"
+            },
+            "I": {
+              "text": "Feint (optional)"
+            }
+          },
+          "row": 4
+        },
+        {
+          "cells": {
+            "C": {
+              "text": "Reprisal (If in > out); Shake it Off"
+            },
+            "D": {
+              "text": "Nebula + Heart of Stone; Heart of Light + Reprisal"
+            },
+            "B": {
+              "text": "Bahamut's Claw 2"
+            }
+          },
+          "row": 5
+        },
+        {
+          "cells": {
+            "G": {
+              "text": "Plenary"
+            },
+            "L": {
+              "text": "Addle (if not on first stack)"
+            },
+            "H": {
+              "text": "CU"
+            },
+            "M": {
+              "text": "Dismantle (if not on first stack)"
+            },
+            "F": {
+              "text": "Eukprog + Kerachole"
+            },
+            "J": {
+              "text": "Feint (if not on first stack)"
+            },
+            "B": {
+              "text": "Quote 2 (Stack > in/out)"
+            },
+            "E": {
+              "text": "Succor + Soil"
+            },
+            "I": {
+              "text": "Feint (if not on first stack)"
+            },
+            "D": {
+              "text": "Reprisal"
+            },
+            "C": {
+              "text": "Reprisal (If stack)"
+            }
+          },
+          "row": 6
+        },
+        {
+          "cells": {
+            "C": {
+              "text": "Rampart + Thrill of Battle + Raw Intuition; Use shake after the first fire tether goes off."
+            },
+            "D": {
+              "text": "Buddy Mit: Heart of Stone"
+            },
+            "B": {
+              "text": "Bahamut's Claw 3"
+            }
+          },
+          "row": 7
+        },
+        {
+          "cells": {
+            "B": {
+              "text": "Ravensbeak"
+            },
+            "D": {
+              "text": "Rampart + Camouflage + Heart of Stone + Reprisal"
+            }
+          },
+          "row": 8
+        },
+        {
+          "cells": {
+            "B": {
+              "text": "Dalamud Dive + Bahamut's Claw"
+            },
+            "C": {
+              "text": "Vengeance + Raw Intuition + Reprisal"
+            }
+          },
+          "row": 9
+        }
+      ]
+    },
+    {
+      "name": "Bahamut Prime",
+      "rows": [
+        {
+          "cells": {
+            "G": {
+              "text": "Plenary"
+            },
+            "H": {
+              "text": "CU"
+            },
+            "M": {
+              "text": "Nature's Minne, Mantra"
+            },
+            "F": {
+              "text": "(Zoe?)Eukprog + Kerachole"
+            },
+            "K": {
+              "text": "Party Mit (if LB2)"
+            },
+            "B": {
+              "text": "Transition"
+            },
+            "E": {
+              "text": "Succor + Soil"
+            }
+          },
+          "row": 1
+        },
+        {
+          "cells": {
+            "F": {
+              "text": "(Zoe?)Eukprog + Kerachole"
+            },
+            "J": {
+              "text": "Feint 1 (press when tempest wing goes off)"
+            },
+            "E": {
+              "text": "Deploy + Soil"
+            },
+            "B": {
+              "text": "Quickmarch"
+            },
+            "I": {
+              "text": "Feint 1 (press when tempest wing goes off)"
+            }
+          },
+          "row": 2
+        },
+        {
+          "cells": {
+            "G": {
+              "text": "Plenary (thermionic)"
+            },
+            "L": {
+              "text": "Addle"
+            },
+            "H": {
+              "text": "CU (thermionic)"
+            },
+            "M": {
+              "text": "Nature's Minne, Mantra (if not used on transition)"
+            },
+            "F": {
+              "text": "Eukprog + Kerachole (use kera after right/left dodges)"
+            },
+            "J": {
+              "text": "Feint 2"
+            },
+            "K": {
+              "text": "Party Mit (if not used on transition)"
+            },
+            "B": {
+              "text": "Blackfire"
+            },
+            "E": {
+              "text": "Succor + Fey Illum + Soil (place soil after right/left dodges)"
+            },
+            "I": {
+              "text": "Feint 2"
+            }
+          },
+          "row": 3
+        },
+        {
+          "cells": {
+            "G": {
+              "text": "Plenary"
+            },
+            "H": {
+              "text": "CU"
+            },
+            "F": {
+              "text": "Eukprog + Kerachole (use kera after 2nd part of quote)"
+            },
+            "J": {
+              "text": "Feint 1"
+            },
+            "B": {
+              "text": "Fellruin"
+            },
+            "E": {
+              "text": "Succor + Soil (place soil after 2nd part of quote)"
+            },
+            "I": {
+              "text": "Feint 1"
+            }
+          },
+          "row": 4
+        },
+        {
+          "cells": {
+            "G": {
+              "text": "Plenary (for fireball + gigaflare)"
+            },
+            "L": {
+              "text": "Addle"
+            },
+            "H": {
+              "text": "CU (for fireball + gigaflare)"
+            },
+            "M": {
+              "text": "Dismantle"
+            },
+            "F": {
+              "text": "Zoe Eukprog (initial hit), Eukprog + Kerachole (fireball + gigaflare)"
+            },
+            "K": {
+              "text": "Party Mit"
+            },
+            "B": {
+              "text": "Heavensfall\n"
+            },
+            "E": {
+              "text": "Deploy (initial hit), Succor + Fey Illum + Soil (fireball + gigaflare)"
+            }
+          },
+          "row": 5
+        },
+        {
+          "cells": {
+            "G": {
+              "text": "Plenary (for gigaflare)"
+            },
+            "H": {
+              "text": "CU (for gigaflare)"
+            },
+            "M": {
+              "text": "Nature's Minne, Mantra"
+            },
+            "F": {
+              "text": "Eukprog (dives, shakers, and gigaflare), Kerachole (shakers + gigaflare)"
+            },
+            "J": {
+              "text": "Feint 2"
+            },
+            "B": {
+              "text": "Tenstrike"
+            },
+            "E": {
+              "text": "Succor (dives, shakers, and gigaflare), Soil (shakers + gigaflare)"
+            },
+            "I": {
+              "text": "Feint 2"
+            }
+          },
+          "row": 6
+        },
+        {
+          "cells": {
+            "C": {
+              "text": "Raw Intition + Rep for Flarebreath(Upon targetable) - Holmgang Flatten cast"
+            },
+            "D": {
+              "text": "Heart of Stone on MT"
+            },
+            "B": {
+              "text": "Flare breath + Flatten"
+            }
+          },
+          "row": 7
+        },
+        {
+          "cells": {
+            "C": {
+              "text": "Rampart (As soon as targetable) - Thrill + Raw Intuition for Flatten; Shake it Off"
+            },
+            "D": {
+              "text": "Reprisal + Heart of Stone on MT for flatten"
+            },
+            "B": {
+              "text": "Quickmarch - Tempest wing + Flare + Flatten"
+            }
+          },
+          "row": 8
+        },
+        {
+          "cells": {
+            "C": {
+              "text": "Reprisal on Gigaflare; Reprisal (Gigaflare)"
+            },
+            "D": {
+              "text": "Nebula at the 'G' in Gigaflare + Rampart + Camoflauge + Heart of Stone; Reprisal (Tank buster) + Heart of Light (a few seconds after Nael stack)"
+            },
+            "B": {
+              "text": "Blackfire - Triple Flare"
+            }
+          },
+          "row": 9
+        },
+        {
+          "cells": {
+            "C": {
+              "text": "Rampart around the end of Gigaflare cast + Vengeance when boss starts turning + Thrill + Raw; Shake it Off"
+            },
+            "D": {
+              "text": "Rerprisal Gigaflare; Reprisal (Gigaflare)"
+            },
+            "B": {
+              "text": "Fellruin - Both tanks 25s cd for Tempest wing prior to targetable"
+            }
+          },
+          "row": 10
+        },
+        {
+          "cells": {
+            "C": {
+              "text": "Reprisal the Triple Flares"
+            },
+            "D": {
+              "text": "(Reprisal Gigaflare) - Kitchen sink Triple Flare (Same as prior, Nebula when it comes up);  Reprisal (Gigaflare) + Heart of Light (for fireball + gigaflare)"
+            },
+            "B": {
+              "text": "Heavensfall - Triple Flare"
+            }
+          },
+          "row": 11
+        },
+        {
+          "cells": {
+            "C": {
+              "text": "Vengeance + Raw Intution + Reprisal(Flatten + Flare); Shake it Off"
+            },
+            "D": {
+              "text": "Reprisal Gigaflare - Heart of Stone MT; Reprisal (Gigaflare)"
+            },
+            "B": {
+              "text": "Tenstrike - Flatten + Flare"
+            }
+          },
+          "row": 12
+        },
+        {
+          "cells": {
+            "C": {
+              "text": "Limit Break 3 when towers spawn; Limit Break 3 when towers spawn"
+            },
+            "D": {
+              "text": "Limit Break 3 when towers spawn; Limit Break 3 when towers spawn"
+            },
+            "F": {
+              "text": "Eukprog + Kerachole"
+            },
+            "E": {
+              "text": "Succor + Soil"
+            },
+            "B": {
+              "text": "Octet"
+            }
+          },
+          "row": 13
+        }
+      ]
+    },
+    {
+      "name": "Adds",
+      "rows": [
+        {
+          "cells": {
+            "F": {
+              "text": "Eukprog + Kerachole"
+            },
+            "J": {
+              "text": "Feint 1 (early)"
+            },
+            "E": {
+              "text": "Succor + Fey Illum + Soil"
+            },
+            "B": {
+              "text": "Quote 1 (if stack)"
+            },
+            "I": {
+              "text": "Feint 1 (early)"
+            }
+          },
+          "row": 1
+        },
+        {
+          "cells": {
+            "G": {
+              "text": "Plenary"
+            },
+            "L": {
+              "text": "Addle (late into cast)"
+            },
+            "H": {
+              "text": "CU"
+            },
+            "M": {
+              "text": "Nature's Minne, Mantra, Dismantle (late into cast)"
+            },
+            "F": {
+              "text": "Zoe Eukprog"
+            },
+            "K": {
+              "text": "Party Mit (late into cast)"
+            },
+            "B": {
+              "text": "Megaflare"
+            },
+            "E": {
+              "text": "Deploy + Fey Illum + Soil"
+            }
+          },
+          "row": 2
+        },
+        {
+          "cells": {
+            "F": {
+              "text": "Eukprog + Kerachole"
+            },
+            "J": {
+              "text": "Feint 2 (late into cast)"
+            },
+            "E": {
+              "text": "Succor + Soil"
+            },
+            "B": {
+              "text": "Quote 2 (if stack)"
+            },
+            "I": {
+              "text": "Feint 2 (late into cast)"
+            }
+          },
+          "row": 3
+        },
+        {
+          "cells": {
+            "G": {
+              "text": "Plenary"
+            },
+            "H": {
+              "text": "CU"
+            },
+            "F": {
+              "text": "Eukprog + Kerachole"
+            },
+            "J": {
+              "text": "Feint 1"
+            },
+            "B": {
+              "text": "Megaflare 2"
+            },
+            "E": {
+              "text": "Succor + Soil"
+            },
+            "I": {
+              "text": "Feint 1"
+            }
+          },
+          "row": 4
+        },
+        {
+          "cells": {
+            "C": {
+              "text": "Prepop Rampart --- Reprisal as soon as targetable --- Raw Intuition + Thrill"
+            },
+            "D": {
+              "text": "Prepop Rampart + Camoflauge --- Heart of Stone"
+            },
+            "B": {
+              "text": "Plummet(Twin) - Bahamut's Claw(Nael) -  (Targetable)"
+            }
+          },
+          "row": 5
+        },
+        {
+          "cells": {
+            "C": {
+              "text": "Vengeance + Raw Int (Reprisal Plummet + Claw); Shake it Off"
+            },
+            "D": {
+              "text": "(Reprisal Megaflare) Nebula + Heart of Stone; Heart of Light"
+            },
+            "B": {
+              "text": "Death Sentence + Ravens Beak"
+            }
+          },
+          "row": 6
+        },
+        {
+          "cells": {
+            "C": {
+              "text": "Prepop Rampart during 2nd part of 2nd quote (EX. if In > Out > Spread - Pop Rampart during Out) + Raw Int"
+            },
+            "D": {
+              "text": "Prepop Rampart during 2nd part of 2nd quote (EX. if In > Out > Spread - Pop Rampart during Out) + Heart of Stone"
+            },
+            "B": {
+              "text": "Death Sentence 2 + Ravens Beak 2"
+            }
+          },
+          "row": 7
+        }
+      ]
+    },
+    {
+      "name": "Golden",
+      "rows": [
+        {
+          "cells": {
+            "G": {
+              "text": "Plenary"
+            },
+            "L": {
+              "text": "Addle* (as soon as targetable)"
+            },
+            "H": {
+              "text": "CU"
+            },
+            "M": {
+              "text": "Nature's Minne, Mantra (pre-targetable shields)"
+            },
+            "F": {
+              "text": "Eukprog + Kerachole"
+            },
+            "J": {
+              "text": "Feint* (as soon as targetable)"
+            },
+            "K": {
+              "text": "Party Mit*"
+            },
+            "B": {
+              "text": "Morn Afah 1"
+            },
+            "E": {
+              "text": "Succor + Fey Illum + Soil"
+            },
+            "I": {
+              "text": "Feint* (as soon as targetable)"
+            }
+          },
+          "row": 1
+        },
+        {
+          "cells": {
+            "L": {
+              "text": "Addle* (on bahamut auto after Akh Morn 2)"
+            },
+            "M": {
+              "text": "Dismantle*"
+            },
+            "F": {
+              "text": "Zoe Eukprog + Kerachole"
+            },
+            "J": {
+              "text": "Feint* (on bahamut auto after Akh Morn 2)"
+            },
+            "K": {
+              "text": "Party Mit*"
+            },
+            "B": {
+              "text": "Morn Afah 2"
+            },
+            "E": {
+              "text": "Deploy + Soil"
+            },
+            "I": {
+              "text": "Feint* (on bahamut auto after Akh Morn 2)"
+            }
+          },
+          "row": 2
+        },
+        {
+          "cells": {
+            "G": {
+              "text": "Plenary"
+            },
+            "L": {
+              "text": "Addle* (on cd)"
+            },
+            "H": {
+              "text": "CU"
+            },
+            "F": {
+              "text": "Eukprog + Kerachole"
+            },
+            "J": {
+              "text": "Feint* (on cd)"
+            },
+            "B": {
+              "text": "Morn Afah 3"
+            },
+            "E": {
+              "text": "Succor + Soil"
+            },
+            "I": {
+              "text": "Feint* (on cd)"
+            }
+          },
+          "row": 3
+        },
+        {
+          "cells": {
+            "L": {
+              "text": "Addle* (on cd)"
+            },
+            "M": {
+              "text": "Dismantle*"
+            },
+            "F": {
+              "text": "Eukprog + Kerachole"
+            },
+            "J": {
+              "text": "Feint* (on cd)"
+            },
+            "K": {
+              "text": "Party Mit*"
+            },
+            "B": {
+              "text": "Morn Afah 4"
+            },
+            "E": {
+              "text": "Succor + Fey Illum + Soil"
+            },
+            "I": {
+              "text": "Feint* (on cd)"
+            }
+          },
+          "row": 4
+        },
+        {
+          "cells": {
+            "G": {
+              "text": "Plenary"
+            },
+            "L": {
+              "text": "Addle* (on cd)"
+            },
+            "H": {
+              "text": "CU"
+            },
+            "M": {
+              "text": "Dismantle*"
+            },
+            "F": {
+              "text": "Zoe Eukprog + Kerachole"
+            },
+            "J": {
+              "text": "Feint* (on cd)"
+            },
+            "K": {
+              "text": "Party Mit*"
+            },
+            "B": {
+              "text": "Morn Afah 5"
+            },
+            "E": {
+              "text": "Deploy + Soil"
+            },
+            "I": {
+              "text": "Feint* (on cd)"
+            }
+          },
+          "row": 5
+        },
+        {
+          "cells": {
+            "C": {
+              "text": "Kitchen Sink"
+            },
+            "D": {
+              "text": "Kitchen Sink; Heart of Light + Reprisal"
+            },
+            "B": {
+              "text": "Akh Morn 1"
+            }
+          },
+          "row": 6
+        },
+        {
+          "cells": {
+            "B": {
+              "text": "Akh Morn 2"
+            },
+            "C": {
+              "text": "Holmgang; Shake It Off + Reprisal"
+            }
+          },
+          "row": 7
+        },
+        {
+          "cells": {
+            "B": {
+              "text": "Akh Morn 3"
+            },
+            "D": {
+              "text": "Superbolide; Heart of Light + Reprisal"
+            }
+          },
+          "row": 8
+        },
+        {
+          "cells": {
+            "C": {
+              "text": "Kitchen Sink; Shake It Off+ Reprisal"
+            },
+            "D": {
+              "text": "Kitchen Sink"
+            },
+            "B": {
+              "text": "Akh Morn 4"
+            }
+          },
+          "row": 9
+        }
+      ]
+    }
+  ],
+  "source": "https://docs.google.com/spreadsheets/d/1t4gHDNxppxK1rdYIjZyAEabNUREq5lK-KQLwuV3W77A/edit"
+}

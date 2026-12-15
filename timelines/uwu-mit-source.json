@@ -1,0 +1,1466 @@
+{
+  "id": "uwu-lpdu",
+  "name": "UWU Mit (community sheet by Ethel Malaguld)",
+  "sheets": [
+    {
+      "name": "Garuda",
+      "rows": [
+        {
+          "cells": {},
+          "row": 1
+        },
+        {
+          "cells": {},
+          "row": 2
+        },
+        {
+          "cells": {
+            "D": {
+              "text": "P1: Garuda"
+            }
+          },
+          "row": 3
+        },
+        {
+          "cells": {},
+          "row": 4
+        },
+        {
+          "cells": {},
+          "row": 5
+        },
+        {
+          "cells": {
+            "G": {
+              "text": "White Mage"
+            },
+            "L": {
+              "text": "Caster"
+            },
+            "H": {
+              "text": "Astro"
+            },
+            "M": {
+              "text": "Extras"
+            },
+            "F": {
+              "text": "Sage"
+            },
+            "J": {
+              "text": "Melee 2"
+            },
+            "K": {
+              "text": "Phys Range"
+            },
+            "E": {
+              "text": "Scholar"
+            },
+            "I": {
+              "text": "Melee 1"
+            },
+            "D": {
+              "text": "OT"
+            },
+            "C": {
+              "text": "MT"
+            }
+          },
+          "row": 6
+        },
+        {
+          "cells": {
+            "F": {
+              "text": "Kerachole"
+            },
+            "E": {
+              "text": "Fairy Regen, \nthen eat fairy"
+            },
+            "B": {
+              "text": "Mistral Song"
+            },
+            "H": {
+              "text": "Plant Star\nafter Divination"
+            }
+          },
+          "row": 7
+        },
+        {
+          "cells": {
+            "G": {
+              "text": "Assize\n(Use to heal \nafter TB)"
+            },
+            "H": {
+              "text": "Detonate Star \n(After TB)"
+            },
+            "F": {
+              "text": "Haima OT"
+            },
+            "B": {
+              "text": "Downburst \n& Spiny"
+            },
+            "E": {
+              "text": "Spreadlow \non OT"
+            },
+            "D": {
+              "text": "Reprisal\n(Use to grab Spiny)"
+            }
+          },
+          "row": 8
+        },
+        {
+          "cells": {
+            "G": {
+              "text": "Asylum\n(After Castbar)"
+            },
+            "L": {
+              "text": "Addle"
+            },
+            "H": {
+              "text": "Celestial \nOpposition"
+            },
+            "F": {
+              "text": "Zoe Shield\nPhysis (After Cast)"
+            },
+            "B": {
+              "text": "Mistral Shriek"
+            },
+            "E": {
+              "text": "Sacred Soil"
+            },
+            "C": {
+              "text": "Reprisal"
+            }
+          },
+          "row": 9
+        },
+        {
+          "cells": {
+            "C": {
+              "text": "Heart of Light"
+            },
+            "H": {
+              "text": "Collective\nUnconscious"
+            },
+            "M": {
+              "text": "Nature's Minne\nMantra"
+            },
+            "F": {
+              "text": "Kerachole"
+            },
+            "K": {
+              "text": "Ranged Mit"
+            },
+            "B": {
+              "text": "Friction #1"
+            },
+            "E": {
+              "text": "Fey Illumination\n(Soil Active)"
+            },
+            "I": {
+              "text": "Feint"
+            }
+          },
+          "row": 10
+        },
+        {
+          "cells": {
+            "C": {
+              "text": "Shake / Veil"
+            },
+            "M": {
+              "text": "Dismantle"
+            },
+            "F": {
+              "text": "(Kerachole Active)"
+            },
+            "J": {
+              "text": "Feint\n(Once 1st \nfalls off)"
+            },
+            "B": {
+              "text": "Friction #2"
+            },
+            "I": {
+              "text": "(Feint Active)"
+            }
+          },
+          "row": 11
+        },
+        {
+          "cells": {
+            "C": {
+              "text": "Passage of Arms"
+            },
+            "M": {
+              "text": "Curing Waltz \nafter 1st Cleanse"
+            },
+            "J": {
+              "text": "(Feint Active)"
+            },
+            "B": {
+              "text": "Cleanses"
+            }
+          },
+          "row": 12
+        },
+        {
+          "cells": {
+            "G": {
+              "text": "Top to full HP\n(Cast GCD during \nbrief feather rain downtime)"
+            },
+            "E": {
+              "text": "Shields\n(Cast GCD during \nbrief feather rain downtime)"
+            },
+            "B": {
+              "text": "Aerial Blast"
+            },
+            "A": {
+              "text": "x"
+            }
+          },
+          "row": 13
+        },
+        {
+          "cells": {
+            "G": {
+              "text": "Benision"
+            },
+            "H": {
+              "text": "Plant Star on \nWicked Wheel\nCastbar "
+            },
+            "F": {
+              "text": "Durochole & Soteria,\nPhysis (After block)"
+            },
+            "B": {
+              "text": "Sister Block"
+            },
+            "E": {
+              "text": "Excog & \nFairy Tether"
+            },
+            "D": {
+              "text": "Reprisal"
+            }
+          },
+          "row": 14
+        },
+        {
+          "cells": {
+            "C": {
+              "text": "Reprisal"
+            },
+            "L": {
+              "text": "Self mit\nfor Tether"
+            },
+            "H": {
+              "text": "Collective\nUnconscious"
+            },
+            "F": {
+              "text": "Kerachole"
+            },
+            "B": {
+              "text": "Sister Teathers"
+            },
+            "E": {
+              "text": "Sacred Soil"
+            }
+          },
+          "row": 15
+        },
+        {
+          "cells": {
+            "B": {
+              "text": "Notes"
+            },
+            "C": {
+              "text": "xx"
+            }
+          },
+          "row": 16
+        },
+        {
+          "cells": {
+            "E": {
+              "text": "Seraph"
+            }
+          },
+          "row": 17
+        },
+        {
+          "cells": {},
+          "row": 18
+        },
+        {
+          "cells": {
+            "J": {
+              "text": "Feint"
+            },
+            "D": {
+              "text": "Reprisal"
+            },
+            "E": {
+              "text": "Seraph"
+            },
+            "L": {
+              "text": "Addle"
+            }
+          },
+          "row": 19
+        }
+      ]
+    },
+    {
+      "name": "Ifrit",
+      "rows": [
+        {
+          "cells": {},
+          "row": 1
+        },
+        {
+          "cells": {},
+          "row": 2
+        },
+        {
+          "cells": {
+            "D": {
+              "text": "P2: Ifrit"
+            }
+          },
+          "row": 3
+        },
+        {
+          "cells": {},
+          "row": 4
+        },
+        {
+          "cells": {},
+          "row": 5
+        },
+        {
+          "cells": {
+            "G": {
+              "text": "White Mage"
+            },
+            "L": {
+              "text": "Caster"
+            },
+            "H": {
+              "text": "Astro"
+            },
+            "M": {
+              "text": "Extras"
+            },
+            "F": {
+              "text": "Sage"
+            },
+            "J": {
+              "text": "Melee 2"
+            },
+            "K": {
+              "text": "Phys Range"
+            },
+            "E": {
+              "text": "Scholar"
+            },
+            "I": {
+              "text": "Melee 1"
+            },
+            "D": {
+              "text": "OT"
+            },
+            "C": {
+              "text": "MT"
+            }
+          },
+          "row": 6
+        },
+        {
+          "cells": {
+            "L": {
+              "text": "Addle"
+            },
+            "M": {
+              "text": "Dismantle"
+            },
+            "F": {
+              "text": "Kerachole"
+            },
+            "B": {
+              "text": "Hellfire"
+            },
+            "I": {
+              "text": "Feint"
+            },
+            "D": {
+              "text": "Reprisal"
+            }
+          },
+          "row": 7
+        },
+        {
+          "cells": {
+            "B": {
+              "text": "Vulcan burst"
+            },
+            "C": {
+              "text": "SURECAST - KB IMMUNE - ARM'S LENGTH"
+            }
+          },
+          "row": 8
+        },
+        {
+          "cells": {
+            "C": {
+              "text": "Divine Veil\nShake it Off"
+            },
+            "F": {
+              "text": "Zoe Shield"
+            },
+            "E": {
+              "text": "Spreadlow\nFey Illumination"
+            },
+            "B": {
+              "text": "Infernal Nails\n(Spawn)"
+            },
+            "H": {
+              "text": "Plant Star"
+            }
+          },
+          "row": 9
+        },
+        {
+          "cells": {
+            "G": {
+              "text": "Regen\nSearing Healer"
+            },
+            "L": {
+              "text": "Self-mit\n(Sorry RDM)"
+            },
+            "H": {
+              "text": "Asp Benefic\nSearing Healer"
+            },
+            "F": {
+              "text": "Haima \nSearing Healer"
+            },
+            "K": {
+              "text": "Second Wind"
+            },
+            "B": {
+              "text": "Searing Wind &\nIfrit Chains"
+            },
+            "E": {
+              "text": "Excog \nSearing Healer"
+            },
+            "I": {
+              "text": "Second Wind & Bloodbath"
+            },
+            "C": {
+              "text": "Heart of Stone, TBN, Intervention Healer"
+            }
+          },
+          "row": 10
+        },
+        {
+          "cells": {
+            "C": {
+              "text": "Reprisal \nFront Nails"
+            },
+            "H": {
+              "text": "Detonate Star"
+            },
+            "M": {
+              "text": "Mantra\nNature's Minne\nCuring Waltz"
+            },
+            "F": {
+              "text": "Kerachole"
+            },
+            "J": {
+              "text": "Feint"
+            },
+            "K": {
+              "text": "Ranged Mit\n(Once you are back mid after eruptions)"
+            },
+            "B": {
+              "text": "Nail Detonation\n(Use after \nEruption Castbar)"
+            },
+            "E": {
+              "text": "Sacred Soil\nFairy Tether MT"
+            },
+            "G": {
+              "text": "Asylum"
+            },
+            "D": {
+              "text": "Heart of Light"
+            }
+          },
+          "row": 11
+        },
+        {
+          "cells": {
+            "C": {
+              "text": "DO NOT REPRISAL"
+            },
+            "L": {
+              "text": "DO NOT\nADDLE"
+            },
+            "E": {
+              "text": "GCD Heal & Shield to full."
+            },
+            "B": {
+              "text": "Hellfire"
+            },
+            "I": {
+              "text": "DO NOT FEINT"
+            }
+          },
+          "row": 12
+        },
+        {
+          "cells": {
+            "D": {
+              "text": "Reprisal"
+            },
+            "F": {
+              "text": "Soteria"
+            },
+            "I": {
+              "text": "Feint"
+            },
+            "B": {
+              "text": "Flaming Crush\n(Stack)"
+            },
+            "H": {
+              "text": "Plant Star \non CD"
+            }
+          },
+          "row": 13
+        },
+        {
+          "cells": {
+            "B": {
+              "text": "Notes"
+            },
+            "C": {
+              "text": "To avoid lack of LB, ensure Woken Hellfire has no Boss Damage Down mits."
+            }
+          },
+          "row": 14
+        },
+        {
+          "cells": {
+            "E": {
+              "text": "Seraph"
+            }
+          },
+          "row": 15
+        },
+        {
+          "cells": {},
+          "row": 16
+        },
+        {
+          "cells": {
+            "J": {
+              "text": "Feint"
+            },
+            "D": {
+              "text": "Reprisal"
+            },
+            "E": {
+              "text": "Seraph"
+            },
+            "L": {
+              "text": "Addle"
+            }
+          },
+          "row": 17
+        }
+      ]
+    },
+    {
+      "name": "Titan",
+      "rows": [
+        {
+          "cells": {},
+          "row": 1
+        },
+        {
+          "cells": {},
+          "row": 2
+        },
+        {
+          "cells": {
+            "D": {
+              "text": "P3: Titan"
+            }
+          },
+          "row": 3
+        },
+        {
+          "cells": {},
+          "row": 4
+        },
+        {
+          "cells": {},
+          "row": 5
+        },
+        {
+          "cells": {
+            "G": {
+              "text": "White Mage"
+            },
+            "L": {
+              "text": "Caster"
+            },
+            "H": {
+              "text": "Astro"
+            },
+            "M": {
+              "text": "Extras"
+            },
+            "F": {
+              "text": "Sage"
+            },
+            "J": {
+              "text": "Melee 2"
+            },
+            "K": {
+              "text": "Phys Range"
+            },
+            "E": {
+              "text": "Scholar"
+            },
+            "I": {
+              "text": "Melee 1"
+            },
+            "D": {
+              "text": "OT"
+            },
+            "C": {
+              "text": "MT"
+            }
+          },
+          "row": 6
+        },
+        {
+          "cells": {
+            "F": {
+              "text": "Kerachole"
+            },
+            "E": {
+              "text": "Sacred Soil"
+            },
+            "B": {
+              "text": "Geocrush"
+            },
+            "G": {
+              "text": "GCD Heal to full"
+            }
+          },
+          "row": 7
+        },
+        {
+          "cells": {
+            "C": {
+              "text": "Reprisal"
+            },
+            "F": {
+              "text": "(Kerachole Active)"
+            },
+            "E": {
+              "text": "(Soil Active)"
+            },
+            "B": {
+              "text": "Earthen Fury"
+            }
+          },
+          "row": 8
+        },
+        {
+          "cells": {
+            "C": {
+              "text": "Invuln/Kitchen Sink"
+            },
+            "D": {
+              "text": "Assist MT"
+            },
+            "J": {
+              "text": "Feint"
+            },
+            "B": {
+              "text": "Rock Slide &\nMountain Buster"
+            }
+          },
+          "row": 9
+        },
+        {
+          "cells": {
+            "E": {
+              "text": "Fairy Regen"
+            },
+            "B": {
+              "text": "Geocrush"
+            },
+            "H": {
+              "text": "Plant Star"
+            }
+          },
+          "row": 10
+        },
+        {
+          "cells": {
+            "L": {
+              "text": "Addle"
+            },
+            "C": {
+              "text": "90s Tank Mit"
+            },
+            "I": {
+              "text": "Feint"
+            },
+            "H": {
+              "text": "Detonate Star & Celestial Opposition"
+            },
+            "F": {
+              "text": "Kerachole\nPhysis"
+            },
+            "B": {
+              "text": "Tumult (x8)"
+            },
+            "E": {
+              "text": "Sacred Soil"
+            },
+            "G": {
+              "text": "Assize\nAsylum"
+            },
+            "D": {
+              "text": "Reprisal\n90s Tank Mit"
+            }
+          },
+          "row": 11
+        },
+        {
+          "cells": {
+            "F": {
+              "text": "Soteria & Haima Tank"
+            },
+            "E": {
+              "text": "Fairy Tether Tank"
+            },
+            "B": {
+              "text": "Geocrush"
+            }
+          },
+          "row": 12
+        },
+        {
+          "cells": {
+            "G": {
+              "text": "Assize"
+            },
+            "H": {
+              "text": "Collective Unconscious"
+            },
+            "M": {
+              "text": "Dismantle, Nature's, Mantra, Curing Waltz"
+            },
+            "F": {
+              "text": "Kerachole"
+            },
+            "K": {
+              "text": "Ranged Mit"
+            },
+            "B": {
+              "text": "Tumult (x6)"
+            },
+            "E": {
+              "text": "Sacred Soil\nFey Illumination"
+            },
+            "C": {
+              "text": "Reprisal"
+            }
+          },
+          "row": 13
+        },
+        {
+          "cells": {
+            "C": {
+              "text": "Kitchen Sink (Assist otherwise)"
+            },
+            "J": {
+              "text": "Feint"
+            },
+            "B": {
+              "text": "Rock Slide &\nMountain Buster"
+            }
+          },
+          "row": 14
+        },
+        {
+          "cells": {
+            "B": {
+              "text": "Rock Slide &\nMountain Buster"
+            },
+            "I": {
+              "text": "Feint"
+            }
+          },
+          "row": 15
+        },
+        {
+          "cells": {
+            "B": {
+              "text": "Notes"
+            },
+            "C": {
+              "text": "Titan is the most lenient in terms of mitigation usage, but please do use mitigation.\nIf you are lacking LB, Both tanks can share Mountain Buster for LB."
+            }
+          },
+          "row": 16
+        },
+        {
+          "cells": {
+            "E": {
+              "text": "Seraph"
+            }
+          },
+          "row": 17
+        },
+        {
+          "cells": {},
+          "row": 18
+        },
+        {
+          "cells": {
+            "J": {
+              "text": "Feint"
+            },
+            "D": {
+              "text": "Reprisal"
+            },
+            "E": {
+              "text": "Seraph"
+            },
+            "L": {
+              "text": "Addle"
+            }
+          },
+          "row": 19
+        }
+      ]
+    },
+    {
+      "name": "Magitek Bits",
+      "rows": [
+        {
+          "cells": {},
+          "row": 1
+        },
+        {
+          "cells": {},
+          "row": 2
+        },
+        {
+          "cells": {
+            "D": {
+              "text": "Transition: Beyond Limits"
+            }
+          },
+          "row": 3
+        },
+        {
+          "cells": {},
+          "row": 4
+        },
+        {
+          "cells": {},
+          "row": 5
+        },
+        {
+          "cells": {
+            "G": {
+              "text": "White Mage"
+            },
+            "L": {
+              "text": "Caster"
+            },
+            "H": {
+              "text": "Astro"
+            },
+            "M": {
+              "text": "Extras"
+            },
+            "F": {
+              "text": "Sage"
+            },
+            "J": {
+              "text": "Melee 2"
+            },
+            "K": {
+              "text": "Phys Range"
+            },
+            "E": {
+              "text": "Scholar"
+            },
+            "I": {
+              "text": "Melee 1"
+            },
+            "D": {
+              "text": "OT"
+            },
+            "C": {
+              "text": "MT"
+            }
+          },
+          "row": 6
+        },
+        {
+          "cells": {
+            "B": {
+              "text": "Freefire (x4)"
+            },
+            "E": {
+              "text": "GCD Shield"
+            }
+          },
+          "row": 7
+        },
+        {
+          "cells": {
+            "C": {
+              "text": "Tank LB3"
+            },
+            "B": {
+              "text": "Ultima"
+            },
+            "G": {
+              "text": "After Ultima, do not top up party"
+            }
+          },
+          "row": 8
+        },
+        {
+          "cells": {
+            "B": {
+              "text": "Notes"
+            },
+            "C": {
+              "text": "Please check party list to confirm who is going to Limit Break\nFor Ultima only use gcd shield no need for Sacred Soil/Kerachole.\nFor LB Cheese on tank purge you want party to be at about 70-80%HP"
+            }
+          },
+          "row": 9
+        },
+        {
+          "cells": {
+            "E": {
+              "text": "Seraph"
+            }
+          },
+          "row": 10
+        },
+        {
+          "cells": {},
+          "row": 11
+        },
+        {
+          "cells": {
+            "J": {
+              "text": "Feint"
+            },
+            "D": {
+              "text": "Reprisal"
+            },
+            "E": {
+              "text": "Seraph"
+            },
+            "L": {
+              "text": "Addle"
+            }
+          },
+          "row": 12
+        }
+      ]
+    },
+    {
+      "name": "The Ultima Weapon",
+      "rows": [
+        {
+          "cells": {},
+          "row": 1
+        },
+        {
+          "cells": {},
+          "row": 2
+        },
+        {
+          "cells": {
+            "D": {
+              "text": "P4: The Ultima Weapon"
+            }
+          },
+          "row": 3
+        },
+        {
+          "cells": {},
+          "row": 4
+        },
+        {
+          "cells": {},
+          "row": 5
+        },
+        {
+          "cells": {
+            "G": {
+              "text": "White Mage"
+            },
+            "L": {
+              "text": "Caster"
+            },
+            "H": {
+              "text": "Astro"
+            },
+            "M": {
+              "text": "Extras"
+            },
+            "F": {
+              "text": "Sage"
+            },
+            "J": {
+              "text": "Melee 2"
+            },
+            "K": {
+              "text": "Phys Range"
+            },
+            "E": {
+              "text": "Scholar"
+            },
+            "I": {
+              "text": "Melee 1"
+            },
+            "D": {
+              "text": "OT"
+            },
+            "C": {
+              "text": "MT"
+            }
+          },
+          "row": 6
+        },
+        {
+          "cells": {
+            "C": {
+              "text": "Veil, Shake"
+            },
+            "F": {
+              "text": "Zoe"
+            },
+            "E": {
+              "text": "Spreadlow"
+            },
+            "B": {
+              "text": "Cutscene Prep\n(Use when Titan dies)"
+            }
+          },
+          "row": 7
+        },
+        {
+          "cells": {
+            "C": {
+              "text": "Heart of Light"
+            },
+            "F": {
+              "text": "Kerachole"
+            },
+            "E": {
+              "text": "Sacred Soil"
+            },
+            "B": {
+              "text": "Tank Purge"
+            },
+            "H": {
+              "text": "Plant Star when screen is white"
+            }
+          },
+          "row": 8
+        },
+        {
+          "cells": {
+            "E": {
+              "text": "Fairy Regen"
+            },
+            "H": {
+              "text": "Detonate Star"
+            },
+            "B": {
+              "text": "Viscous \nAetheroplasm"
+            },
+            "G": {
+              "text": "Assize"
+            }
+          },
+          "row": 9
+        },
+        {
+          "cells": {
+            "G": {
+              "text": "Ultimate Predation"
+            }
+          },
+          "row": 10
+        },
+        {
+          "cells": {
+            "G": {
+              "text": "Asylum"
+            },
+            "L": {
+              "text": "Self Mit if chained"
+            },
+            "H": {
+              "text": "Celestial Opposition\nStar off CD"
+            },
+            "F": {
+              "text": "Kerachole"
+            },
+            "K": {
+              "text": "Ranged DPS Mit"
+            },
+            "B": {
+              "text": "Tumult (x7)"
+            },
+            "E": {
+              "text": "Sacred Soil \nFey Illumination"
+            },
+            "I": {
+              "text": "Bloodbath and Second Wind if chained"
+            },
+            "C": {
+              "text": "Heart of Light"
+            }
+          },
+          "row": 11
+        },
+        {
+          "cells": {
+            "G": {
+              "text": "Assize"
+            },
+            "H": {
+              "text": "Collective Unconscious"
+            },
+            "F": {
+              "text": "(Mits Active)"
+            },
+            "B": {
+              "text": "Mistral Shriek"
+            },
+            "E": {
+              "text": "(Mits Active)"
+            },
+            "C": {
+              "text": "Veil, Shake"
+            }
+          },
+          "row": 12
+        },
+        {
+          "cells": {
+            "G": {
+              "text": "Ultimate Annihilation"
+            }
+          },
+          "row": 13
+        },
+        {
+          "cells": {
+            "F": {
+              "text": "Physis"
+            },
+            "M": {
+              "text": "Curing Waltz\nNature's Minne\nMantra"
+            },
+            "E": {
+              "text": "Fairy Regen"
+            },
+            "B": {
+              "text": "Flaming Crush\n(Stack)"
+            }
+          },
+          "row": 14
+        },
+        {
+          "cells": {
+            "C": {
+              "text": "TBN/Intervention Phys Ranged"
+            },
+            "K": {
+              "text": "Second Wind if missed heals"
+            },
+            "B": {
+              "text": "Mesohigh &\nSuper Cyclone"
+            },
+            "H": {
+              "text": "Plant Star"
+            }
+          },
+          "row": 15
+        },
+        {
+          "cells": {
+            "B": {
+              "text": "Searing Wind"
+            },
+            "F": {
+              "text": "Haima \nSearing Healer"
+            }
+          },
+          "row": 16
+        },
+        {
+          "cells": {
+            "G": {
+              "text": "Heal yourself"
+            },
+            "H": {
+              "text": "Heal yourself\n(Detonate Star)"
+            },
+            "F": {
+              "text": "Heal yourself"
+            },
+            "B": {
+              "text": "Mesohigh &\nSuper Cyclone"
+            },
+            "E": {
+              "text": "Heal yourself (Lustrate)"
+            },
+            "C": {
+              "text": "Heart of Stone/TBN/Intervention Healer"
+            }
+          },
+          "row": 17
+        },
+        {
+          "cells": {
+            "C": {
+              "text": "Reprisal"
+            },
+            "M": {
+              "text": "Dismantle"
+            },
+            "F": {
+              "text": "Kerachole"
+            },
+            "B": {
+              "text": "Tank Purge"
+            },
+            "E": {
+              "text": "Sacred Soil"
+            },
+            "I": {
+              "text": "Feint"
+            }
+          },
+          "row": 18
+        },
+        {
+          "cells": {
+            "G": {
+              "text": "Ultimate Suppression"
+            }
+          },
+          "row": 19
+        },
+        {
+          "cells": {
+            "C": {
+              "text": "90s Tank Mit"
+            },
+            "E": {
+              "text": "GCD Heal"
+            },
+            "B": {
+              "text": "Flaming Crush\n(Stack)"
+            }
+          },
+          "row": 20
+        },
+        {
+          "cells": {
+            "B": {
+              "text": "Tank Purge"
+            },
+            "E": {
+              "text": "GCD Heal"
+            }
+          },
+          "row": 21
+        },
+        {
+          "cells": {
+            "G": {
+              "text": "Primal Gauntlet"
+            }
+          },
+          "row": 22
+        },
+        {
+          "cells": {
+            "C": {
+              "text": "Reprisal"
+            },
+            "L": {
+              "text": "Addle"
+            },
+            "H": {
+              "text": "Plant Star"
+            },
+            "F": {
+              "text": "Physis"
+            },
+            "J": {
+              "text": "Feint"
+            },
+            "B": {
+              "text": "Ultima"
+            },
+            "E": {
+              "text": "Fey Illumination"
+            },
+            "D": {
+              "text": "Tank LB3"
+            }
+          },
+          "row": 23
+        },
+        {
+          "cells": {
+            "C": {
+              "text": "Tank LB1"
+            },
+            "H": {
+              "text": "Detonate Star"
+            },
+            "F": {
+              "text": "\nKerachole"
+            },
+            "B": {
+              "text": "Aetheric Boom"
+            },
+            "E": {
+              "text": "\nSacred Soil"
+            },
+            "G": {
+              "text": "Assize"
+            },
+            "D": {
+              "text": "Reprisal"
+            }
+          },
+          "row": 24
+        },
+        {
+          "cells": {
+            "D": {
+              "text": "90s Tank Mit"
+            },
+            "F": {
+              "text": "Kerachole \nGCD Shield\nHaima MT"
+            },
+            "E": {
+              "text": "Sacred Soil \nGCD Shield\nFairy Tether"
+            },
+            "B": {
+              "text": "Primal #1"
+            },
+            "H": {
+              "text": "Celestial Opposition"
+            }
+          },
+          "row": 25
+        },
+        {
+          "cells": {
+            "G": {
+              "text": "Assize\nAsylum"
+            },
+            "H": {
+              "text": "Collective Unconscious"
+            },
+            "M": {
+              "text": "Curing Waltz\nNature's Minne\nMantra"
+            },
+            "F": {
+              "text": "Zoe Shield"
+            },
+            "K": {
+              "text": "Ranged DPS Mit"
+            },
+            "B": {
+              "text": "Primal #2"
+            },
+            "E": {
+              "text": "Spreadlow"
+            },
+            "C": {
+              "text": "Passage of Arms"
+            }
+          },
+          "row": 26
+        },
+        {
+          "cells": {
+            "C": {
+              "text": "90s Tank Mit"
+            },
+            "F": {
+              "text": "Kerachole \nGCD Shield"
+            },
+            "E": {
+              "text": "Sacred Soil \nGCD Shield"
+            },
+            "B": {
+              "text": "Primal #3"
+            }
+          },
+          "row": 27
+        },
+        {
+          "cells": {
+            "B": {
+              "text": "Notes"
+            }
+          },
+          "row": 28
+        },
+        {
+          "cells": {
+            "E": {
+              "text": "Seraph"
+            }
+          },
+          "row": 29
+        },
+        {
+          "cells": {},
+          "row": 30
+        },
+        {
+          "cells": {
+            "J": {
+              "text": "Feint"
+            },
+            "D": {
+              "text": "Reprisal"
+            },
+            "E": {
+              "text": "Seraph"
+            },
+            "L": {
+              "text": "Addle"
+            }
+          },
+          "row": 31
+        }
+      ]
+    }
+  ],
+  "source": "https://docs.google.com/spreadsheets/d/1V-FXFOW8pj87DtqT4KpKSbu3AZYI4diSjH1F-FyNt_o/edit?gid=58668446"
+}
