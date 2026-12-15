@@ -7,9 +7,8 @@ namespace MitCall.Plugin.Windows;
 
 internal sealed class MainWindow : Window, IDisposable
 {
-    private const float AnchorMargin = 20f;
     private readonly Plugin plugin;
-    private bool repositionToAnchor;
+    private bool positionNeedsSave;
 
     public MainWindow(Plugin plugin) : base("MitCall — FRU##MitCallMain", ImGuiWindowFlags.NoCollapse | ImGuiWindowFlags.NoScrollbar)
     {
@@ -23,45 +22,32 @@ internal sealed class MainWindow : Window, IDisposable
 
     public void Dispose() { }
 
-    public void RepositionToAnchor() => repositionToAnchor = true;
-
     public override void PreDraw()
     {
         if (plugin.Configuration.LockOverlayPosition)
-            Flags |= ImGuiWindowFlags.NoMove;
+        {
+            Flags |= ImGuiWindowFlags.NoMove | ImGuiWindowFlags.NoDecoration | ImGuiWindowFlags.NoBackground | ImGuiWindowFlags.NoInputs;
+            var viewport = ImGui.GetMainViewport();
+            var position = viewport.WorkPos + new Vector2(plugin.Configuration.OverlayPositionX, plugin.Configuration.OverlayPositionY);
+            ImGui.SetNextWindowPos(position, ImGuiCond.Always);
+        }
         else
-            Flags &= ~ImGuiWindowFlags.NoMove;
-
-        if (!plugin.Configuration.LockOverlayPosition && !repositionToAnchor)
-            return;
-
-        var viewport = ImGui.GetMainViewport();
-        var topLeft = viewport.WorkPos;
-        var workSize = viewport.WorkSize;
-        var margin = new Vector2(AnchorMargin, AnchorMargin);
-        var anchor = plugin.Configuration.OverlayAnchor;
-        var position = anchor switch
-        {
-            "Top Left" => topLeft + margin,
-            "Top Right" => topLeft + new Vector2(workSize.X - AnchorMargin, AnchorMargin),
-            "Bottom Left" => topLeft + new Vector2(AnchorMargin, workSize.Y - AnchorMargin),
-            "Bottom Right" => topLeft + workSize - margin,
-            _ => topLeft + new Vector2(workSize.X - AnchorMargin, AnchorMargin),
-        };
-        var pivot = anchor switch
-        {
-            "Top Left" => Vector2.Zero,
-            "Top Right" => new Vector2(1f, 0f),
-            "Bottom Left" => new Vector2(0f, 1f),
-            "Bottom Right" => Vector2.One,
-            _ => new Vector2(1f, 0f),
-        };
-
-        ImGui.SetNextWindowPos(position, ImGuiCond.Always, pivot);
-        repositionToAnchor = false;
+            Flags &= ~(ImGuiWindowFlags.NoMove | ImGuiWindowFlags.NoDecoration | ImGuiWindowFlags.NoBackground | ImGuiWindowFlags.NoInputs);
     }
 
     public override void Draw()
+    {
+        try
+        {
+            DrawOverlay();
+        }
+        finally
+        {
+            SaveUnlockedPosition();
+        }
+    }
+
+    private void DrawOverlay()
     {
         if (plugin.Configuration.ShowOnlyInFru && !plugin.IsFru)
         {
@@ -110,6 +96,34 @@ internal sealed class MainWindow : Window, IDisposable
             foreach (var item in plugin.History.Reverse().Take(5))
                 ImGui.TextDisabled($"{item.Phase} · {item.Mechanic} — {string.Join(", ", item.Advice)}");
         }
+    }
+
+    private void SaveUnlockedPosition()
+    {
+        if (plugin.Configuration.LockOverlayPosition) return;
+
+        var viewport = ImGui.GetMainViewport();
+        var windowPosition = ImGui.GetWindowPos();
+        var windowSize = ImGui.GetWindowSize();
+        var relativePosition = windowPosition - viewport.WorkPos;
+        var maxX = Math.Max(0f, viewport.WorkSize.X - windowSize.X);
+        var maxY = Math.Max(0f, viewport.WorkSize.Y - windowSize.Y);
+        var clampedPosition = new Vector2(Math.Clamp(relativePosition.X, 0f, maxX), Math.Clamp(relativePosition.Y, 0f, maxY));
+
+        if (Vector2.DistanceSquared(relativePosition, clampedPosition) > 1f)
+            ImGui.SetWindowPos(viewport.WorkPos + clampedPosition);
+
+        if (Math.Abs(plugin.Configuration.OverlayPositionX - clampedPosition.X) > 0.5f ||
+            Math.Abs(plugin.Configuration.OverlayPositionY - clampedPosition.Y) > 0.5f)
+        {
+            plugin.Configuration.OverlayPositionX = clampedPosition.X;
+            plugin.Configuration.OverlayPositionY = clampedPosition.Y;
+            positionNeedsSave = true;
+        }
+
+        if (!positionNeedsSave || ImGui.IsMouseDown(ImGuiMouseButton.Left)) return;
+        plugin.SaveConfiguration();
+        positionNeedsSave = false;
     }
 }
 

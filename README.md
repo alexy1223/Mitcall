@@ -11,7 +11,7 @@ MitCall displays mitigation recommendations for **Futures Rewritten (Ultimate)**
 
 Calls appear when a recognized boss cast starts, providing the cast duration as advance notice. The time shown beside a mechanic is the spreadsheet's plan marker, not a countdown from the pull. Choose your party slot in settings. Tanks should also select their co-tank job. `Tank 1` is MT and `Tank 2` is OT. `Auto` selects a slot based on job, but cannot distinguish two tanks or healers with the same job.
 
-In settings, choose which screen corner the overlay uses. **Lock alert position** keeps it pinned to that corner and prevents accidental dragging. Turn the lock off to move it manually; selecting a corner snaps it back there.
+To place the overlay anywhere, leave it unlocked and drag its title bar. Enable **Lock alert position** when it is where you want it: the frame and background disappear, only the text remains, and mouse clicks pass through to the game. Unlock it in settings whenever you need to move it again.
 
 ## In-game setup
 
