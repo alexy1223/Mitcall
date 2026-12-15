@@ -12,8 +12,8 @@ internal sealed class ConfigWindow : Window, IDisposable
     public ConfigWindow(Plugin plugin) : base("MitCall — Settings##MitCallConfig")
     {
         this.plugin = plugin;
-        Size = new System.Numerics.Vector2(400, 390);
-        SizeConstraints = new WindowSizeConstraints { MinimumSize = new System.Numerics.Vector2(370, 340), MaximumSize = new System.Numerics.Vector2(550, 600) };
+        Size = new System.Numerics.Vector2(400, 430);
+        SizeConstraints = new WindowSizeConstraints { MinimumSize = new System.Numerics.Vector2(370, 380), MaximumSize = new System.Numerics.Vector2(550, 650) };
     }
 
     public void Dispose() { }
@@ -40,6 +40,11 @@ internal sealed class ConfigWindow : Window, IDisposable
             config.ShowHistory = history;
             config.Save();
         }
+
+        if (ImGui.Button("Preview alert (15 seconds)"))
+            plugin.StartPreview();
+        ImGui.SameLine();
+        ImGui.TextDisabled("Try the overlay without entering FRU.");
 
         var locked = config.LockOverlayPosition;
         if (ImGui.Checkbox("Lock alert position", ref locked))

@@ -49,7 +49,8 @@ internal sealed class MainWindow : Window, IDisposable
 
     private void DrawOverlay()
     {
-        if (plugin.Configuration.ShowOnlyInFru && !plugin.IsFru)
+        var preview = plugin.PreviewCall;
+        if (plugin.Configuration.ShowOnlyInFru && !plugin.IsFru && preview == null)
         {
             ImGui.Text("Enter Futures Rewritten (Ultimate) to activate MitCall.");
             ImGui.TextDisabled("/mitcall cfg — open settings; /mitcall reset — reset the current pull.");
@@ -60,14 +61,17 @@ internal sealed class MainWindow : Window, IDisposable
         ImGui.Separator();
         ImGui.Text($"Duty: {(plugin.IsFru ? "FRU detected" : "FRU not detected")}    Job: {plugin.CurrentJob}    Party slot: {plugin.CurrentPartySlot}");
 
-        if (plugin.PlanLoadError != null)
+        if (preview != null)
+            ImGui.TextColored(new Vector4(0.55f, 0.85f, 1f, 1f), "PREVIEW MODE — sample call (15 seconds)");
+
+        if (plugin.PlanLoadError != null && preview == null)
         {
             ImGui.TextColored(new Vector4(1f, 0.35f, 0.25f, 1f), "Failed to load the mitigation plan:");
             ImGui.TextWrapped(plugin.PlanLoadError);
             return;
         }
 
-        var call = plugin.CurrentCall;
+        var call = preview ?? plugin.CurrentCall;
         if (call == null)
         {
             ImGui.Spacing();
