@@ -35,11 +35,14 @@ public sealed class Plugin : IDalamudPlugin
     private ConfigWindow? configWindow;
     private bool isFru;
     private bool wasInCombat;
+    private MitCall? previewCall;
+    private DateTime previewExpiresAt;
 
     public Configuration Configuration { get; }
     public WindowSystem WindowSystem { get; } = new("MitCall");
     public string? PlanLoadError { get; private set; }
     public MitCall? CurrentCall { get; private set; }
+    public MitCall? PreviewCall => previewCall != null && DateTime.Now < previewExpiresAt ? previewCall : null;
     public IReadOnlyCollection<MitCall> History => history;
 
     public Plugin()
@@ -72,7 +75,7 @@ public sealed class Plugin : IDalamudPlugin
 
         CommandManager.AddHandler(Command, new CommandInfo(OnCommand)
         {
-            HelpMessage = "Open MitCall. Subcommands: reset, help.",
+            HelpMessage = "Open MitCall. Subcommands: cfg, reset, test, help.",
         });
         PluginInterface.UiBuilder.Draw += WindowSystem.Draw;
         PluginInterface.UiBuilder.OpenMainUi += ToggleMainUi;
@@ -132,6 +135,19 @@ public sealed class Plugin : IDalamudPlugin
         Configuration.Save();
     }
 
+    public void StartPreview()
+    {
+        previewCall = new MitCall(
+            "Preview",
+            "Sample boss mechanic",
+            "Preview",
+            null,
+            [$"Example mitigation call for {CurrentJob} in {CurrentPartySlot}.", "This is a preview; it was not triggered by an encounter cast."],
+            DateTime.Now);
+        previewExpiresAt = DateTime.Now.AddSeconds(15);
+        SetMainVisible(true);
+    }
+
     public void ToggleConfigUi() => configWindow?.Toggle();
 
     public void ResetRun()
@@ -154,8 +170,12 @@ public sealed class Plugin : IDalamudPlugin
             case "reset":
                 ResetRun();
                 break;
+            case "test":
+            case "preview":
+                StartPreview();
+                break;
             case "help":
-                Log.Information("/mitcall toggles the overlay; /mitcall cfg opens settings; /mitcall reset clears the current pull.");
+                Log.Information("/mitcall toggles the overlay; /mitcall cfg opens settings; /mitcall test previews a sample call; /mitcall reset clears the current pull.");
                 break;
             default:
                 ToggleMainUi();

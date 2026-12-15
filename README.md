@@ -19,7 +19,8 @@ To place the overlay anywhere, leave it unlocked and drag its title bar. Enable 
 2. Install MitCall from **Available Plugins**.
 3. In FRU, open the overlay with `/mitcall` or from the plugin menu.
 4. Open settings with `/mitcall cfg`, select your party slot, and select your co-tank job if you are a tank.
-5. `/mitcall reset` clears the call history and current pull sequence.
+5. To preview the overlay without entering FRU, click **Preview alert (15 seconds)** in settings or run `/mitcall test`. The sample is labeled as a preview and does not appear in call history.
+6. `/mitcall reset` clears the call history and current pull sequence.
 
 ## Build
 
